@@ -528,7 +528,7 @@
     </div>
 
     <h1>Pi Places</h1>
-    <p id="heroSubtitle">دليل خدمي للوصول إلى الصفحات والمتاجر والأماكن التي تقبل Pi على الخريطة، مع إبراز التطبيقات داخل Pi Browser</p>
+    <p id="heroSubtitle">دليل خدمي على Testnet لعرض الصفحات والمتاجر والأماكن والتطبيقات التي تقبل Pi على الخريطة</p>
 
     <div class="hero-actions">
       <button type="button" class="btn btn-gold" onclick="loginWithPi()">دخول بحساب Pi</button>
@@ -536,7 +536,7 @@
       <button type="button" class="btn btn-white" onclick="supportAppPayment()">دعم التطبيق (0.01 Pi)</button>
     </div>
 
-    <div class="status-pill" id="piStatus">دليل خدمي لمتاجر وتطبيقات Pi — افتح داخل Pi Browser</div>
+    <div class="status-pill" id="piStatus">Testnet — دليل خدمي لمتاجر وتطبيقات Pi Browser</div>
   </header>
 
   <main class="container">
@@ -636,7 +636,7 @@
           <input
             type="url"
             id="placeAppUrl"
-            placeholder="https://example.com أو رابط التطبيق داخل Pi Browser"
+            placeholder="https://example.com أو رابط التطبيق"
             oninput="updateFeePreview()"
           />
         </div>
@@ -706,16 +706,31 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "pi_places_directory_v3";
-    const FAV_KEY = "pi_places_favorites_v3";
+    const STORAGE_KEY = "pi_places_directory_v4";
+    const FAV_KEY = "pi_places_favorites_v4";
 
     const DEFAULT_PLACES = [
       {
-        id: "place-1",
+        id: "place-apps-1",
+        name: "Pi Map Explorer — تطبيق Testnet",
+        city: "Pi Browser",
+        category: "apps",
+        desc: "صفحة تطبيق معروضة ضمن دليل تطبيقات Pi Browser على Testnet وتقبل الدفع بعملة Pi مع تحديد المواقع على الخريطة.",
+        appUrl: "https://pi.network",
+        featured: true,
+        inPiBrowser: true,
+        views: 215,
+        rating: 4.9,
+        ratingsCount: 41,
+        lat: 31.3543,
+        lng: 27.2373
+      },
+      {
+        id: "place-restaurants-1",
         name: "واحة البن للقهوة — يقبل Pi",
         city: "مطروح",
         category: "restaurants",
-        desc: "مقهى يقبل الدفع بعملة Pi للمشروبات والطلبات، مع عرض الموقع المباشر على الخريطة ورابط صفحة المتجر.",
+        desc: "مقهى ومشروبات يقبل الدفع بعملة Pi مع عرض موقع الفرع مباشرة على الخريطة وصفحة طلبات.",
         appUrl: "https://pi.network",
         featured: true,
         inPiBrowser: true,
@@ -726,22 +741,7 @@
         lng: 27.2373
       },
       {
-        id: "place-2",
-        name: "تك زون للصيانة — يقبل Pi",
-        city: "القاهرة",
-        category: "electronics",
-        desc: "مركز صيانة هواتف وإكسسوارات يقبل الدفع بـ Pi، ويمكن تحديد موقعه على الخريطة وحجز الخدمة بسهولة.",
-        appUrl: "",
-        featured: false,
-        inPiBrowser: true,
-        views: 96,
-        rating: 4.7,
-        ratingsCount: 19,
-        lat: 30.0444,
-        lng: 31.2357
-      },
-      {
-        id: "place-3",
+        id: "place-clothing-1",
         name: "أزياء النخيل — يقبل Pi",
         city: "الإسكندرية",
         category: "clothing",
@@ -754,6 +754,156 @@
         ratingsCount: 22,
         lat: 31.2001,
         lng: 29.9187
+      },
+      {
+        id: "place-electronics-1",
+        name: "تك زون للصيانة — يقبل Pi",
+        city: "القاهرة",
+        category: "electronics",
+        desc: "مركز صيانة هواتف وإكسسوارات يقبل الدفع بـ Pi مع تحديد الموقع على الخريطة وحجز المواعيد.",
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 96,
+        rating: 4.7,
+        ratingsCount: 19,
+        lat: 30.0444,
+        lng: 31.2357
+      },
+      {
+        id: "place-sports-1",
+        name: "نادي اللياقة والرياضة — يقبل Pi",
+        city: "القاهرة",
+        category: "sports",
+        desc: "صالة لياقة وأنشطة رياضية تقبل الدفع بـ Pi مع موقع الصالة على الخريطة وصفحة الاشتراكات.",
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 74,
+        rating: 4.6,
+        ratingsCount: 14,
+        lat: 30.0609,
+        lng: 31.2197
+      },
+      {
+        id: "place-cars-1",
+        name: "مركز السيارات والمركبات — يقبل Pi",
+        city: "الجيزة",
+        category: "cars",
+        desc: "خدمات صيانة وفحص سيارات وكماليات تقبل عملة Pi مع عرض الموقع على الخريطة.",
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 83,
+        rating: 4.7,
+        ratingsCount: 16,
+        lat: 30.0131,
+        lng: 31.2089
+      },
+      {
+        id: "place-travel-1",
+        name: "رحلات ومواصلات Pi — يقبل Pi",
+        city: "مطروح - القاهرة",
+        category: "travel",
+        desc: "صفحة حجز تنقلات ورحلات ومواصلات تقبل الدفع بـ Pi مع نقاط الانطلاق على الخريطة.",
+        appUrl: "https://pi.network",
+        featured: true,
+        inPiBrowser: true,
+        views: 129,
+        rating: 4.8,
+        ratingsCount: 25,
+        lat: 31.3543,
+        lng: 27.2373
+      },
+      {
+        id: "place-shopping-1",
+        name: "سوق المتاجر العامة — يقبل Pi",
+        city: "الإسكندرية",
+        category: "shopping",
+        desc: "متجر مستلزمات يومية ومنتجات متنوعة يقبل الدفع بـ Pi مع تحديد الموقع على الخريطة.",
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 88,
+        rating: 4.6,
+        ratingsCount: 15,
+        lat: 31.2156,
+        lng: 29.9553
+      },
+      {
+        id: "place-health-1",
+        name: "عيادة ومركز الصحة والجمال — يقبل Pi",
+        city: "القاهرة",
+        category: "health",
+        desc: "خدمات عناية صحية وتجميلية تقبل الدفع بعملة Pi مع عرض الموقع على الخريطة.",
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 67,
+        rating: 4.8,
+        ratingsCount: 12,
+        lat: 30.0500,
+        lng: 31.2400
+      },
+      {
+        id: "place-realestate-1",
+        name: "دليل العقارات والسكن — يقبل Pi",
+        city: "مطروح",
+        category: "realestate",
+        desc: "وحدات سكنية وإيجارات وعقارات تقبل الدفع بـ Pi مع تحديد الموقع الجغرافي على الخريطة.",
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 92,
+        rating: 4.7,
+        ratingsCount: 17,
+        lat: 31.3500,
+        lng: 27.2400
+      },
+      {
+        id: "place-education-1",
+        name: "أكاديمية التعليم والكورسات — يقبل Pi",
+        city: "أونلاين / القاهرة",
+        category: "education",
+        desc: "دورات تعليمية وتقنية تقبل الدفع بـ Pi مع صفحة تفاصيل البرامج التدريبية.",
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 79,
+        rating: 4.9,
+        ratingsCount: 20,
+        lat: 30.0444,
+        lng: 31.2357
+      },
+      {
+        id: "place-services-1",
+        name: "مكتب الخدمات العامة — يقبل Pi",
+        city: "مطروح",
+        category: "services",
+        desc: "خدمات عامة واستعلامات محلية تقبل الدفع بـ Pi مع عرض العنوان على الخريطة.",
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 64,
+        rating: 4.5,
+        ratingsCount: 11,
+        lat: 31.3543,
+        lng: 27.2373
+      },
+      {
+        id: "place-other-1",
+        name: "صفحة خدمات متنوعة — يقبل Pi",
+        city: "مصر",
+        category: "other",
+        desc: "خدمات وأنشطة متنوعة تقبل الدفع بعملة Pi مع إمكانية فتح صفحة الخدمة ومعاينة موقعها.",
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 58,
+        rating: 4.6,
+        ratingsCount: 9,
+        lat: 30.0444,
+        lng: 31.2357
       }
     ];
 
@@ -806,7 +956,17 @@
           return [...DEFAULT_PLACES];
         }
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PLACES];
+        if (!Array.isArray(parsed) || !parsed.length) {
+          return [...DEFAULT_PLACES];
+        }
+        const existingIds = new Set(parsed.map((item) => item.id));
+        const merged = [...parsed];
+        DEFAULT_PLACES.forEach((defItem) => {
+          if (!existingIds.has(defItem.id)) {
+            merged.push(defItem);
+          }
+        });
+        return merged;
       } catch (e) {
         return [...DEFAULT_PLACES];
       }
@@ -862,9 +1022,31 @@
       }
     }
 
-    function getListingFee() {
-      const isFeatured = document.getElementById("placeFeatured").checked;
-      return isFeatured ? 0.05 : 0;
+    function openTargetApp(event, id, rawUrl) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      if (!isValidUrl(rawUrl)) {
+        showToast("لا يوجد رابط خارجي مضاف لهذا العنصر، يمكنك استعراض موقعه على الخريطة.");
+        openPlaceDetail(id, true);
+        return false;
+      }
+
+      const places = loadPlaces();
+      const idx = places.findIndex((p) => p.id === id);
+      if (idx !== -1) {
+        places[idx].views = Number(places[idx].views || 0) + 1;
+        savePlaces(places);
+        renderPlaces();
+      }
+
+      const cleanUrl = rawUrl.trim();
+      const openedWin = window.open(cleanUrl, "_blank", "noopener,noreferrer");
+      if (!openedWin) {
+        window.location.assign(cleanUrl);
+      }
+      return false;
     }
 
     function updateFeePreview() {
@@ -923,7 +1105,7 @@
           const hasApp = isValidUrl(p.appUrl);
           const ratingVal = Number(p.rating || 4.5).toFixed(1);
           const viewsVal = Number(p.views || 0);
-          const browserLabel = p.inPiBrowser !== false ? "متاح في Pi Browser" : "صفحة ويب";
+          const browserLabel = p.inPiBrowser !== false ? "Pi Browser • Testnet" : "صفحة ويب";
 
           return `
             <article class="place-card ${p.featured ? "featured-card" : ""}">
@@ -947,7 +1129,7 @@
                 <button type="button" class="btn btn-purple" onclick="openPlaceDetail('${escapeHtml(p.id)}')">
                   عرض الخريطة والتفاصيل
                 </button>
-                ${hasApp ? `<a href="${escapeHtml(p.appUrl.trim())}" target="_blank" rel="noopener noreferrer" class="btn btn-green" onclick="incrementView('${escapeHtml(p.id)}')">فتح الصفحة / التطبيق</a>` : ""}
+                ${hasApp ? `<button type="button" class="btn btn-green" onclick="openTargetApp(event, '${escapeHtml(p.id)}', '${escapeHtml(p.appUrl.trim())}')">فتح الصفحة / التطبيق</button>` : ""}
                 <button type="button" class="btn btn-outline" onclick="toggleFavorite('${escapeHtml(p.id)}')">
                   ${isFav ? "★ محفوظ" : "☆ حفظ"}
                 </button>
@@ -956,16 +1138,6 @@
           `;
         })
         .join("");
-    }
-
-    function incrementView(id) {
-      const places = loadPlaces();
-      const idx = places.findIndex((p) => p.id === id);
-      if (idx !== -1) {
-        places[idx].views = Number(places[idx].views || 0) + 1;
-        savePlaces(places);
-        renderPlaces();
-      }
     }
 
     function ratePlace(stars) {
@@ -1185,9 +1357,9 @@
         linkSection.innerHTML = `
           <div class="detail-link-box">
             <div class="detail-link-url">رابط الصفحة / التطبيق: ${safeUrl}</div>
-            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-green" style="width:100%">
+            <button type="button" class="btn btn-green" style="width:100%" onclick="openTargetApp(event, '${escapeHtml(place.id)}', '${safeUrl}')">
               فتح الصفحة أو التطبيق الآن
-            </a>
+            </button>
           </div>
         `;
       } else {
