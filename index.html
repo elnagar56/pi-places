@@ -724,9 +724,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "pi_places_dir_v2026_11";
-    const FAV_KEY = "pi_places_fav_v2026_11";
-    const LANG_KEY = "pi_places_lang_v2026_11";
+    const STORAGE_KEY = "pi_places_dir_v2026_11_28";
+    const FAV_KEY = "pi_places_fav_v2026_11_28";
+    const LANG_KEY = "pi_places_lang_v2026_11_28";
     const RTL_LANGS = ["ar"];
 
     const UI_TEXT = {
@@ -1363,19 +1363,292 @@
     };
 
     const DEFAULT_PLACES = [
-      { id: "p-apps", name: "Pi Map Explorer — تطبيق Testnet", city: "Pi Browser", category: "apps", desc: "صفحة تطبيق معروضة ضمن دليل تطبيقات Pi Browser على Testnet وتقبل Pi مع تحديد المواقع على الخريطة.", appUrl: "https://pi.network", featured: true, inPiBrowser: true, views: 215, rating: 4.9, ratingsCount: 41, lat: 31.3543, lng: 27.2373 },
-      { id: "p-rest", name: "واحة البن للقهوة — يقبل Pi", city: "مطروح", category: "restaurants", desc: "مقهى ومشروبات يقبل الدفع بعملة Pi مع عرض موقع الفرع مباشرة على الخريطة.", appUrl: "https://pi.network", featured: true, inPiBrowser: true, views: 142, rating: 4.9, ratingsCount: 28, lat: 31.3543, lng: 27.2373 },
-      { id: "p-cloth", name: "أزياء النخيل — يقبل Pi", city: "الإسكندرية", category: "clothing", desc: "متجر ملابس وأزياء يقبل الدفع بـ Pi مع تحديد موقع الفرع على الخريطة.", appUrl: "https://pi.network", featured: true, inPiBrowser: true, views: 118, rating: 4.8, ratingsCount: 22, lat: 31.2001, lng: 29.9187 },
-      { id: "p-elec", name: "تك زون للصيانة — يقبل Pi", city: "القاهرة", category: "electronics", desc: "مركز صيانة هواتف وإكسسوارات يقبل الدفع بـ Pi مع تحديد الموقع على الخريطة.", appUrl: "https://pi.network", featured: false, inPiBrowser: true, views: 96, rating: 4.7, ratingsCount: 19, lat: 30.0444, lng: 31.2357 },
-      { id: "p-sports", name: "نادي اللياقة والرياضة — يقبل Pi", city: "القاهرة", category: "sports", desc: "صالة لياقة وأنشطة رياضية تقبل الدفع بـ Pi مع موقع الصالة على الخريطة.", appUrl: "https://pi.network", featured: false, inPiBrowser: true, views: 74, rating: 4.6, ratingsCount: 14, lat: 30.0609, lng: 31.2197 },
-      { id: "p-cars", name: "مركز السيارات والمركبات — يقبل Pi", city: "الجيزة", category: "cars", desc: "خدمات صيانة وفحص سيارات تقبل عملة Pi مع عرض الموقع على الخريطة.", appUrl: "https://pi.network", featured: false, inPiBrowser: true, views: 83, rating: 4.7, ratingsCount: 16, lat: 30.0131, lng: 31.2089 },
-      { id: "p-travel", name: "رحلات ومواصلات Pi — يقبل Pi", city: "مطروح - القاهرة", category: "travel", desc: "صفحة حجز تنقلات ورحلات ومواصلات تقبل الدفع بـ Pi مع نقاط الانطلاق على الخريطة.", appUrl: "https://pi.network", featured: true, inPiBrowser: true, views: 129, rating: 4.8, ratingsCount: 25, lat: 31.3543, lng: 27.2373 },
-      { id: "p-shop", name: "سوق المتاجر العامة — يقبل Pi", city: "الإسكندرية", category: "shopping", desc: "متجر مستلزمات يومية ومنتجات متنوعة يقبل الدفع بـ Pi مع تحديد الموقع على الخريطة.", appUrl: "https://pi.network", featured: false, inPiBrowser: true, views: 88, rating: 4.6, ratingsCount: 15, lat: 31.2156, lng: 29.9553 },
-      { id: "p-health", name: "عيادة ومركز الصحة والجمال — يقبل Pi", city: "القاهرة", category: "health", desc: "خدمات عناية صحية وتجميلية تقبل الدفع بعملة Pi مع عرض الموقع على الخريطة.", appUrl: "https://pi.network", featured: false, inPiBrowser: true, views: 67, rating: 4.8, ratingsCount: 12, lat: 30.0500, lng: 31.2400 },
-      { id: "p-estate", name: "دليل العقارات والسكن — يقبل Pi", city: "مطروح", category: "realestate", desc: "وحدات سكنية وإيجارات وعقارات تقبل الدفع بـ Pi مع تحديد الموقع على الخريطة.", appUrl: "https://pi.network", featured: false, inPiBrowser: true, views: 92, rating: 4.7, ratingsCount: 17, lat: 31.3500, lng: 27.2400 },
-      { id: "p-edu", name: "أكاديمية التعليم والكورسات — يقبل Pi", city: "أونلاين / القاهرة", category: "education", desc: "دورات تعليمية وتقنية تقبل الدفع بـ Pi مع صفحة تفاصيل البرامج التدريبية.", appUrl: "https://pi.network", featured: false, inPiBrowser: true, views: 79, rating: 4.9, ratingsCount: 20, lat: 30.0444, lng: 31.2357 },
-      { id: "p-serv", name: "مكتب الخدمات العامة — يقبل Pi", city: "مطروح", category: "services", desc: "خدمات عامة واستعلامات محلية تقبل الدفع بـ Pi مع عرض العنوان على الخريطة.", appUrl: "https://pi.network", featured: false, inPiBrowser: true, views: 64, rating: 4.5, ratingsCount: 11, lat: 31.3543, lng: 27.2373 },
-      { id: "p-other", name: "صفحة خدمات متنوعة — يقبل Pi", city: "مصر", category: "other", desc: "خدمات وأنشطة متنوعة تقبل الدفع بعملة Pi مع معاينة موقعها على الخريطة.", appUrl: "https://pi.network", featured: false, inPiBrowser: true, views: 58, rating: 4.6, ratingsCount: 9, lat: 30.0444, lng: 31.2357 }
+      {
+        id: "p-apps",
+        name: "Pi Map Explorer — تطبيق Testnet",
+        city: "Pi Browser",
+        category: "apps",
+        desc: "صفحة تطبيق معروضة ضمن دليل تطبيقات Pi Browser على Testnet وتقبل Pi مع تحديد المواقع على الخريطة.",
+        translations: {
+          en: {
+            name: "Pi Map Explorer — Testnet App",
+            city: "Pi Browser",
+            desc: "App page listed in the Pi Browser Testnet directory accepting Pi with live map locations."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: true,
+        inPiBrowser: true,
+        views: 215,
+        rating: 4.9,
+        ratingsCount: 41,
+        lat: 31.3543,
+        lng: 27.2373
+      },
+      {
+        id: "p-rest",
+        name: "واحة البن للقهوة — يقبل Pi",
+        city: "مطروح",
+        category: "restaurants",
+        desc: "مقهى ومشروبات يقبل الدفع بعملة Pi مع عرض موقع الفرع مباشرة على الخريطة.",
+        translations: {
+          en: {
+            name: "Coffee Oasis — Accepts Pi",
+            city: "Matruh",
+            desc: "Cafe and beverages accepting Pi payments with direct branch location on the map."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: true,
+        inPiBrowser: true,
+        views: 142,
+        rating: 4.9,
+        ratingsCount: 28,
+        lat: 31.3543,
+        lng: 27.2373
+      },
+      {
+        id: "p-cloth",
+        name: "أزياء النخيل — يقبل Pi",
+        city: "الإسكندرية",
+        category: "clothing",
+        desc: "متجر ملابس وأزياء يقبل الدفع بـ Pi مع تحديد موقع الفرع على الخريطة.",
+        translations: {
+          en: {
+            name: "Palm Fashion — Accepts Pi",
+            city: "Alexandria",
+            desc: "Clothing and fashion store accepting Pi payments with branch location on the map."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: true,
+        inPiBrowser: true,
+        views: 118,
+        rating: 4.8,
+        ratingsCount: 22,
+        lat: 31.2001,
+        lng: 29.9187
+      },
+      {
+        id: "p-elec",
+        name: "تك زون للصيانة — يقبل Pi",
+        city: "القاهرة",
+        category: "electronics",
+        desc: "مركز صيانة هواتف وإكسسوارات يقبل الدفع بـ Pi مع تحديد الموقع على الخريطة.",
+        translations: {
+          en: {
+            name: "Tech Zone Repair — Accepts Pi",
+            city: "Cairo",
+            desc: "Phone and accessories repair center accepting Pi payments with location on the map."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 96,
+        rating: 4.7,
+        ratingsCount: 19,
+        lat: 30.0444,
+        lng: 31.2357
+      },
+      {
+        id: "p-sports",
+        name: "نادي اللياقة والرياضة — يقبل Pi",
+        city: "القاهرة",
+        category: "sports",
+        desc: "صالة لياقة وأنشطة رياضية تقبل الدفع بـ Pi مع موقع الصالة على الخريطة.",
+        translations: {
+          en: {
+            name: "Fitness & Sports Club — Accepts Pi",
+            city: "Cairo",
+            desc: "Fitness gym and sports activities accepting Pi payments with club location on the map."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 74,
+        rating: 4.6,
+        ratingsCount: 14,
+        lat: 30.0609,
+        lng: 31.2197
+      },
+      {
+        id: "p-cars",
+        name: "مركز السيارات والمركبات — يقبل Pi",
+        city: "الجيزة",
+        category: "cars",
+        desc: "خدمات صيانة وفحص سيارات تقبل عملة Pi مع عرض الموقع على الخريطة.",
+        translations: {
+          en: {
+            name: "Auto & Vehicle Center — Accepts Pi",
+            city: "Giza",
+            desc: "Car maintenance and inspection services accepting Pi with location on the map."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 83,
+        rating: 4.7,
+        ratingsCount: 16,
+        lat: 30.0131,
+        lng: 31.2089
+      },
+      {
+        id: "p-travel",
+        name: "رحلات ومواصلات Pi — يقبل Pi",
+        city: "مطروح - القاهرة",
+        category: "travel",
+        desc: "صفحة حجز تنقلات ورحلات ومواصلات تقبل الدفع بـ Pi مع نقاط الانطلاق على الخريطة.",
+        translations: {
+          en: {
+            name: "Pi Trips & Transit — Accepts Pi",
+            city: "Matruh - Cairo",
+            desc: "Travel and transit booking page accepting Pi with departure points on the map."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: true,
+        inPiBrowser: true,
+        views: 129,
+        rating: 4.8,
+        ratingsCount: 25,
+        lat: 31.3543,
+        lng: 27.2373
+      },
+      {
+        id: "p-shop",
+        name: "سوق المتاجر العامة — يقبل Pi",
+        city: "الإسكندرية",
+        category: "shopping",
+        desc: "متجر مستلزمات يومية ومنتجات متنوعة يقبل الدفع بـ Pi مع تحديد الموقع على الخريطة.",
+        translations: {
+          en: {
+            name: "General Stores Market — Accepts Pi",
+            city: "Alexandria",
+            desc: "Daily essentials and general goods store accepting Pi with location on the map."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 88,
+        rating: 4.6,
+        ratingsCount: 15,
+        lat: 31.2156,
+        lng: 29.9553
+      },
+      {
+        id: "p-health",
+        name: "عيادة ومركز الصحة والجمال — يقبل Pi",
+        city: "القاهرة",
+        category: "health",
+        desc: "خدمات عناية صحية وتجميلية تقبل الدفع بعملة Pi مع عرض الموقع على الخريطة.",
+        translations: {
+          en: {
+            name: "Health & Beauty Center — Accepts Pi",
+            city: "Cairo",
+            desc: "Health and beauty care services accepting Pi payments with location on the map."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 67,
+        rating: 4.8,
+        ratingsCount: 12,
+        lat: 30.0500,
+        lng: 31.2400
+      },
+      {
+        id: "p-estate",
+        name: "دليل العقارات والسكن — يقبل Pi",
+        city: "مطروح",
+        category: "realestate",
+        desc: "وحدات سكنية وإيجارات وعقارات تقبل الدفع بـ Pi مع تحديد الموقع على الخريطة.",
+        translations: {
+          en: {
+            name: "Real Estate & Housing Guide — Accepts Pi",
+            city: "Matruh",
+            desc: "Housing units, rentals, and properties accepting Pi with location on the map."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 92,
+        rating: 4.7,
+        ratingsCount: 17,
+        lat: 31.3500,
+        lng: 27.2400
+      },
+      {
+        id: "p-edu",
+        name: "أكاديمية التعليم والكورسات — يقبل Pi",
+        city: "أونلاين / القاهرة",
+        category: "education",
+        desc: "دورات تعليمية وتقنية تقبل الدفع بـ Pi مع صفحة تفاصيل البرامج التدريبية.",
+        translations: {
+          en: {
+            name: "Education & Courses Academy — Accepts Pi",
+            city: "Online / Cairo",
+            desc: "Educational and tech courses accepting Pi with training program details."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 79,
+        rating: 4.9,
+        ratingsCount: 20,
+        lat: 30.0444,
+        lng: 31.2357
+      },
+      {
+        id: "p-serv",
+        name: "مكتب الخدمات العامة — يقبل Pi",
+        city: "مطروح",
+        category: "services",
+        desc: "خدمات عامة واستعلامات محلية تقبل الدفع بـ Pi مع عرض العنوان على الخريطة.",
+        translations: {
+          en: {
+            name: "Public Services Office — Accepts Pi",
+            city: "Matruh",
+            desc: "Public services and local inquiries accepting Pi with address on the map."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 64,
+        rating: 4.5,
+        ratingsCount: 11,
+        lat: 31.3543,
+        lng: 27.2373
+      },
+      {
+        id: "p-other",
+        name: "صفحة خدمات متنوعة — يقبل Pi",
+        city: "مصر",
+        category: "other",
+        desc: "خدمات وأنشطة متنوعة تقبل الدفع بعملة Pi مع معاينة موقعها على الخريطة.",
+        translations: {
+          en: {
+            name: "Misc Services Page — Accepts Pi",
+            city: "Egypt",
+            desc: "Various services and activities accepting Pi payments with map preview."
+          }
+        },
+        appUrl: "https://pi.network",
+        featured: false,
+        inPiBrowser: true,
+        views: 58,
+        rating: 4.6,
+        ratingsCount: 9,
+        lat: 30.0444,
+        lng: 31.2357
+      }
     ];
 
     const CHIP_ORDER = ["all", "featured", "favorites", "restaurants", "clothing", "electronics", "sports", "cars", "travel", "shopping", "apps", "health", "realestate", "education", "services", "other"];
@@ -1395,6 +1668,15 @@
     function getCategoryLabel(catKey) {
       const dict = t().cats || UI_TEXT.ar.cats;
       return dict[catKey] || UI_TEXT.ar.cats[catKey] || catKey;
+    }
+
+    function getLocalizedPlace(place) {
+      const tr = place && place.translations && place.translations[currentLang];
+      return {
+        name: (tr && tr.name) || place.name || "",
+        city: (tr && tr.city) || place.city || "",
+        desc: (tr && tr.desc) || place.desc || ""
+      };
     }
 
     function escapeHtml(str) {
@@ -1509,8 +1791,17 @@
         }
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed) || !parsed.length) return DEFAULT_PLACES.slice();
-        const existing = parsed.map((x) => x.id);
-        const merged = parsed.slice();
+        const defaultMap = {};
+        DEFAULT_PLACES.forEach((d) => { defaultMap[d.id] = d; });
+        const merged = parsed.map((item) => {
+          if (defaultMap[item.id] && !item.translations) {
+            return Object.assign({}, defaultMap[item.id], item, {
+              translations: defaultMap[item.id].translations
+            });
+          }
+          return item;
+        });
+        const existing = merged.map((x) => x.id);
         DEFAULT_PLACES.forEach((defItem) => {
           if (existing.indexOf(defItem.id) === -1) merged.push(defItem);
         });
@@ -1590,6 +1881,7 @@
 
       const sorted = list.slice().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
       const filtered = sorted.filter((p) => {
+        const loc = getLocalizedPlace(p);
         const matchesCat =
           currentCategory === "all" ||
           (currentCategory === "featured" && p.featured) ||
@@ -1598,6 +1890,9 @@
 
         const matchesQuery =
           !q ||
+          (loc.name || "").toLowerCase().indexOf(q) !== -1 ||
+          (loc.city || "").toLowerCase().indexOf(q) !== -1 ||
+          (loc.desc || "").toLowerCase().indexOf(q) !== -1 ||
           (p.name || "").toLowerCase().indexOf(q) !== -1 ||
           (p.city || "").toLowerCase().indexOf(q) !== -1 ||
           (p.desc || "").toLowerCase().indexOf(q) !== -1 ||
@@ -1612,6 +1907,7 @@
       }
 
       container.innerHTML = filtered.map((p) => {
+        const loc = getLocalizedPlace(p);
         const isFav = favs.indexOf(p.id) !== -1;
         const ratingVal = Number(p.rating || 4.5).toFixed(1);
         const viewsVal = Number(p.views || 0);
@@ -1625,17 +1921,17 @@
                 <span class="browser-badge">${escapeHtml(dict.piBrowserBadge)}</span>
               </div>
             </div>
-            <h3 class="place-title">${escapeHtml(p.name)}</h3>
-            <div class="place-meta">${escapeHtml(p.city)}</div>
+            <h3 class="place-title">${escapeHtml(loc.name)}</h3>
+            <div class="place-meta">${escapeHtml(loc.city)}</div>
             <div class="stats-row">
               <span class="star-text">★ ${ratingVal} (${Number(p.ratingsCount || 1)} ${escapeHtml(dict.ratingsLabel)})</span>
               <span>👁 ${viewsVal} ${escapeHtml(dict.viewsLabel)}</span>
               <span>${escapeHtml(dict.mapBadge)}</span>
             </div>
-            <p class="place-desc">${escapeHtml(p.desc || "")}</p>
+            <p class="place-desc">${escapeHtml(loc.desc || "")}</p>
             <div class="place-actions">
               <button type="button" class="btn btn-purple" onclick="openPlaceDetail('${escapeHtml(p.id)}')">${escapeHtml(dict.viewMapDetails)}</button>
-              <button type="button" class="btn btn-green" onclick="triggerMainnetClosedNotice('${escapeHtml(p.id)}', '${escapeHtml(p.name)}')">${escapeHtml(dict.openAppBtn)}</button>
+              <button type="button" class="btn btn-green" onclick="triggerMainnetClosedNotice('${escapeHtml(p.id)}', '${escapeHtml(loc.name)}')">${escapeHtml(dict.openAppBtn)}</button>
               <button type="button" class="btn btn-outline" onclick="toggleFavorite('${escapeHtml(p.id)}')">${isFav ? escapeHtml(dict.savedBtn) : escapeHtml(dict.saveBtn)}</button>
             </div>
           </article>
@@ -1806,21 +2102,22 @@
       }
 
       const place = places[idx];
+      const loc = getLocalizedPlace(place);
       currentDetailId = id;
 
-      document.getElementById("detailTitle").textContent = place.name;
-      document.getElementById("detailMeta").textContent = `${place.city} • ${getCategoryLabel(place.category)} • ${dict.acceptsPi}`;
+      document.getElementById("detailTitle").textContent = loc.name;
+      document.getElementById("detailMeta").textContent = `${loc.city} • ${getCategoryLabel(place.category)} • ${dict.acceptsPi}`;
       document.getElementById("detailStats").innerHTML = `
         <span class="star-text">★ ${Number(place.rating || 4.5).toFixed(1)} (${Number(place.ratingsCount || 1)} ${escapeHtml(dict.ratingsLabel)})</span>
         <span>👁 ${Number(place.views || 0)} ${escapeHtml(dict.viewsLabel)}</span>
         <span>${escapeHtml(place.featured ? dict.featuredItem : dict.standardItem)}</span>
       `;
-      document.getElementById("detailDesc").textContent = place.desc || "";
+      document.getElementById("detailDesc").textContent = loc.desc || "";
 
       document.getElementById("detailLinkSection").innerHTML = `
         <div class="detail-link-box">
           <div class="detail-link-url">${escapeHtml(dict.mainnetNotice)}</div>
-          <button type="button" class="btn btn-green" style="width:100%" onclick="triggerMainnetClosedNotice('${escapeHtml(place.id)}', '${escapeHtml(place.name)}')">${escapeHtml(dict.openAppBtn)}</button>
+          <button type="button" class="btn btn-green" style="width:100%" onclick="triggerMainnetClosedNotice('${escapeHtml(place.id)}', '${escapeHtml(loc.name)}')">${escapeHtml(dict.openAppBtn)}</button>
         </div>
       `;
 
@@ -1836,7 +2133,7 @@
         const lng = Number(place.lng) || 27.2373;
         detailMapInstance = L.map("detailMap").setView([lat, lng], 13);
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(detailMapInstance);
-        L.marker([lat, lng]).addTo(detailMapInstance).bindPopup(escapeHtml(place.name)).openPopup();
+        L.marker([lat, lng]).addTo(detailMapInstance).bindPopup(escapeHtml(loc.name)).openPopup();
       }, 80);
     }
 
