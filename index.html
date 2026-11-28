@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pi Places — دليل متاجر وتطبيقات Pi</title>
+  <title>Pi Places — دليل متاجر وتطبيقات وخدمات Pi</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
@@ -33,7 +33,8 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 40px;
+      display: flex;
+      flex-direction: column;
     }
 
     .hero {
@@ -149,8 +150,10 @@
 
     .container {
       max-width: 760px;
+      width: 100%;
       margin: -16px auto 0;
       padding: 0 14px;
+      flex: 1;
     }
 
     .toast {
@@ -273,6 +276,35 @@
       flex-wrap: wrap;
     }
 
+    .app-footer {
+      max-width: 760px;
+      width: 100%;
+      margin: 24px auto 0;
+      padding: 18px 14px 28px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -350,9 +382,9 @@
     }
 
     .fee-box {
-      background: #f5f3ff;
-      border: 1px solid #ddd6fe;
-      color: var(--primary-dark);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
       padding: 12px;
       border-radius: 12px;
       font-size: 13px;
@@ -410,14 +442,15 @@
     </div>
 
     <h1>Pi Places</h1>
-    <p id="heroSubtitle">بوابة اكتشاف المتاجر والتطبيقات والخدمات في شبكة Pi</p>
+    <p id="heroSubtitle">دليل خدمي مجاني لاكتشاف الأماكن والمتاجر والتطبيقات والخدمات في شبكة Pi</p>
 
     <div class="hero-actions">
       <button type="button" class="btn btn-gold" onclick="loginWithPi()">دخول بحساب Pi</button>
-      <button type="button" class="btn btn-green" onclick="openAddModal()">+ أضف متجرك</button>
+      <button type="button" class="btn btn-green" onclick="openAddModal()">+ أضف مكانك مجاناً</button>
+      <button type="button" class="btn btn-white" onclick="supportAppPayment()">دعم التطبيق (0.01 Pi)</button>
     </div>
 
-    <div class="status-pill" id="piStatus">وضع التصفح — افتح داخل Pi Browser لإتمام الدفع</div>
+    <div class="status-pill" id="piStatus">دليل خدمي مجاني — افتح داخل Pi Browser لتسجيل الدخول والدفع</div>
   </header>
 
   <main class="container">
@@ -428,7 +461,7 @@
         type="text"
         id="searchInput"
         class="search-input"
-        placeholder="ابحث باسم المتجر أو التطبيق أو المدينة أو الخدمة..."
+        placeholder="ابحث باسم المكان أو المتجر أو التطبيق أو المدينة..."
         oninput="renderPlaces()"
       />
       <div class="chips" id="categoryChips">
@@ -453,24 +486,33 @@
     <section id="placesList"></section>
   </main>
 
-  <!-- نافذة إضافة متجر -->
+  <footer class="app-footer">
+    <div class="footer-links">
+      <a href="https://elnagar56.github.io/privacy.html" target="_blank" rel="noopener noreferrer">سياسة الخصوصية (Privacy Policy)</a>
+      <span>•</span>
+      <a href="https://elnagar56.github.io/terms.html" target="_blank" rel="noopener noreferrer">شروط الاستخدام (Terms of Service)</a>
+    </div>
+    <div>Pi Places — دليل مجتمعي خدمي لمستخدمي Pi Network</div>
+  </footer>
+
+  <!-- نافذة إضافة مكان أو خدمة -->
   <div class="modal-backdrop" id="addModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 class="modal-title">إضافة متجر أو تطبيق جديد</h2>
+        <h2 class="modal-title">إضافة مكان أو خدمة للدليل</h2>
         <button type="button" class="btn btn-outline" onclick="closeAddModal()">إغلاق</button>
       </div>
 
       <form id="addPlaceForm" onsubmit="submitNewPlace(event)">
         <div class="form-group">
-          <label for="placeName">اسم المتجر أو التطبيق أو الخدمة *</label>
-          <input type="text" id="placeName" required placeholder="مثال: مطعم النخيل أو متجر أزياء أو حجز رحلات" />
+          <label for="placeName">اسم المكان أو المتجر أو الخدمة *</label>
+          <input type="text" id="placeName" required placeholder="مثال: مطعم النخيل أو مركز صيانة أو حجز رحلات" />
         </div>
 
         <div class="form-row">
           <div class="form-group">
             <label for="placeCity">المدينة *</label>
-            <input type="text" id="placeCity" required placeholder="مثال: القاهرة أو مطروح" />
+            <input type="text" id="placeCity" required placeholder="مثال: مطروح أو القاهرة" />
           </div>
 
           <div class="form-group">
@@ -494,20 +536,20 @@
         </div>
 
         <div class="form-group">
-          <label for="placeDesc">نبذة مختصرة عن المكان أو التطبيق وما يقدمه *</label>
+          <label for="placeDesc">نبذة مختصرة عن المكان أو الخدمة *</label>
           <textarea
             id="placeDesc"
             required
-            placeholder="اكتب هنا تفاصيل نشاطك أو تطبيقك؛ ولو اخترت (خدمات أخرى) اكتب نوع الخدمة أو التطبيق بوضوح..."
+            placeholder="اكتب تفاصيل المكان أو الخدمة ومواعيد العمل أو وسيلة التواصل..."
           ></textarea>
         </div>
 
         <div class="form-group">
-          <label for="placeAppUrl">رابط تطبيق أو صفحة المتجر (اختياري — +0.05 Pi إضافية)</label>
+          <label for="placeAppUrl">رابط تطبيق أو صفحة المتجر (اختياري — +0.05 Pi لتفعيل الرابط الخارجي)</label>
           <input
             type="url"
             id="placeAppUrl"
-            placeholder="https://example.com أو رابط تطبيقك (اتركه فارغاً إذا لا يوجد رابط)"
+            placeholder="اتركه فارغاً للنشر المجاني الكامل، أو أضف رابط https://..."
             oninput="updateFeePreview()"
           />
         </div>
@@ -515,12 +557,12 @@
         <div class="form-row">
           <div class="form-group">
             <label for="placeLat">خط العرض (Lat)</label>
-            <input type="number" step="any" id="placeLat" value="30.0444" />
+            <input type="number" step="any" id="placeLat" value="31.3543" />
           </div>
 
           <div class="form-group">
             <label for="placeLng">خط الطول (Lng)</label>
-            <input type="number" step="any" id="placeLng" value="31.2357" />
+            <input type="number" step="any" id="placeLng" value="27.2373" />
           </div>
         </div>
 
@@ -531,17 +573,17 @@
         </div>
 
         <div class="fee-box" id="feePreviewBox">
-          رسوم إدراج المكان: <strong>0.10 Pi</strong> (بدون رابط) — أو <strong>0.15 Pi</strong> عند إضافة رابط تطبيق/صفحة المتجر.
+          الإدراج في الدليل <strong>مجاني بالكامل (0 Pi)</strong> — الرسوم الرمزية (0.05 Pi) فقط عند إضافة رابط تطبيق خارجي.
         </div>
 
         <button type="submit" id="submitPlaceBtn" class="btn btn-green" style="width:100%">
-          دفع 0.10 Pi ونشر المكان
+          نشر المكان مجاناً في الدليل
         </button>
       </form>
     </div>
   </div>
 
-  <!-- نافذة تفاصيل المتجر -->
+  <!-- نافذة تفاصيل المكان -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -561,8 +603,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "pi_places_directory_v1";
-    const FAV_KEY = "pi_places_favorites_v1";
+    const STORAGE_KEY = "pi_places_directory_v2";
+    const FAV_KEY = "pi_places_favorites_v2";
 
     const DEFAULT_PLACES = [
       {
@@ -692,22 +734,28 @@
     }
 
     function getListingFee(urlValue) {
-      return isValidUrl(urlValue) ? 0.15 : 0.10;
+      return isValidUrl(urlValue) ? 0.05 : 0;
     }
 
     function updateFeePreview() {
       const rawUrl = document.getElementById("placeAppUrl").value.trim();
       const hasUrl = isValidUrl(rawUrl);
-      const fee = hasUrl ? "0.15" : "0.10";
       const box = document.getElementById("feePreviewBox");
       const btn = document.getElementById("submitPlaceBtn");
 
       if (hasUrl) {
-        box.innerHTML = "تمت إضافة رابط تطبيق/صفحة المتجر: إجمالي الرسوم <strong>0.15 Pi</strong> (0.10 Pi إدراج + 0.05 Pi للرابط).";
+        box.style.background = "#f5f3ff";
+        box.style.borderColor = "#ddd6fe";
+        box.style.color = "#4c1d95";
+        box.innerHTML = "تمت إضافة رابط خارجي: رسوم تفعيل الرابط <strong>0.05 Pi</strong> (أو احذف الرابط للنشر مجاناً).";
+        btn.textContent = "دفع 0.05 Pi ونشر المكان بالرابط";
       } else {
-        box.innerHTML = "إدراج المكان بدون رابط: الرسوم <strong>0.10 Pi</strong> (يمكن إضافة رابط لاحقاً برسوم +0.05 Pi).";
+        box.style.background = "#ecfdf5";
+        box.style.borderColor = "#a7f3d0";
+        box.style.color = "#065f46";
+        box.innerHTML = "الإدراج في الدليل <strong>مجاني بالكامل (0 Pi)</strong> — الرسوم الرمزية (0.05 Pi) فقط عند إضافة رابط تطبيق خارجي.";
+        btn.textContent = "نشر المكان مجاناً في الدليل";
       }
-      btn.textContent = `دفع ${fee} Pi ونشر المكان`;
     }
 
     function renderPlaces() {
@@ -765,8 +813,8 @@
 
     function openAddModal() {
       document.getElementById("addPlaceForm").reset();
-      document.getElementById("placeLat").value = "30.0444";
-      document.getElementById("placeLng").value = "31.2357";
+      document.getElementById("placeLat").value = "31.3543";
+      document.getElementById("placeLng").value = "27.2373";
       updateFeePreview();
       document.getElementById("addModal").classList.add("open");
     }
@@ -847,6 +895,22 @@
       });
     }
 
+    async function supportAppPayment() {
+      if (!window.Pi) {
+        showToast("افتح التطبيق داخل Pi Browser لإتمام الدفع التجريبي (0.01 Pi).");
+        return;
+      }
+      try {
+        if (!piUser) {
+          await loginWithPi();
+        }
+        await payWithPi(0.01, "دعم دليل Pi Places الخدمي", { type: "community_support" });
+        showToast("شكراً لدعمك! تمت عملية الدفع (0.01 Pi) بنجاح.");
+      } catch (err) {
+        showToast(err && err.message ? err.message : "لم تكتمل عملية الدفع.");
+      }
+    }
+
     async function submitNewPlace(event) {
       event.preventDefault();
 
@@ -855,31 +919,31 @@
       const category = document.getElementById("placeCategory").value;
       const desc = document.getElementById("placeDesc").value.trim();
       const rawUrl = document.getElementById("placeAppUrl").value.trim();
-      const lat = parseFloat(document.getElementById("placeLat").value) || 30.0444;
-      const lng = parseFloat(document.getElementById("placeLng").value) || 31.2357;
+      const lat = parseFloat(document.getElementById("placeLat").value) || 31.3543;
+      const lng = parseFloat(document.getElementById("placeLng").value) || 27.2373;
 
       if (rawUrl && !isValidUrl(rawUrl)) {
-        showToast("يرجى إدخال رابط صحيح يبدأ بـ https:// أو http:// أو تركه فارغاً.");
+        showToast("يرجى إدخال رابط صحيح يبدأ بـ https:// أو http:// أو تركه فارغاً للنشر المجاني.");
         return;
       }
 
       const fee = getListingFee(rawUrl);
 
-      if (!window.Pi) {
-        showToast("لإتمام الدفع ونشر المكان، افتح الرابط داخل Pi Browser.");
-        return;
-      }
-
       try {
-        if (!piUser) {
-          await loginWithPi();
+        if (fee > 0) {
+          if (!window.Pi) {
+            showToast("لإضافة رابط خارجي برسوم 0.05 Pi افتح داخل Pi Browser، أو احذف الرابط للنشر مجاناً.");
+            return;
+          }
+          if (!piUser) {
+            await loginWithPi();
+          }
+          await payWithPi(fee, `تفعيل رابط خارجي لمكان: ${name}`, {
+            type: "place_link_addon",
+            name,
+            city
+          });
         }
-        await payWithPi(fee, `إدراج مكان: ${name}`, {
-          type: "place_listing",
-          hasAppUrl: Boolean(rawUrl),
-          name,
-          city
-        });
 
         const newPlace = {
           id: "place-" + Date.now(),
@@ -898,9 +962,13 @@
 
         closeAddModal();
         renderPlaces();
-        showToast(`تم دفع ${fee} Pi ونشر "${name}" بنجاح!`);
+        showToast(
+          fee > 0
+            ? `تم تفعيل الرابط ونشر "${name}" بنجاح!`
+            : `تم نشر "${name}" مجاناً في الدليل!`
+        );
       } catch (err) {
-        showToast(err && err.message ? err.message : "لم تكتمل عملية الدفع.");
+        showToast(err && err.message ? err.message : "لم تكتمل العملية.");
       }
     }
 
@@ -927,7 +995,7 @@
       } else {
         linkSection.innerHTML = `
           <div class="no-link-note">
-            هذا المكان مسجل في الدليل بموقعه وبياناته دون رابط تطبيق خارجي حالياً.
+            هذا المكان مسجل في الدليل الخدمي بموقعه وبياناته دون رابط تطبيق خارجي.
           </div>
         `;
       }
@@ -939,8 +1007,8 @@
           detailMapInstance.remove();
           detailMapInstance = null;
         }
-        const lat = Number(place.lat) || 30.0444;
-        const lng = Number(place.lng) || 31.2357;
+        const lat = Number(place.lat) || 31.3543;
+        const lng = Number(place.lng) || 27.2373;
         detailMapInstance = L.map("detailMap").setView([lat, lng], 13);
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           attribution: "&copy; OpenStreetMap"
