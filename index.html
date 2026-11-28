@@ -464,17 +464,18 @@
     }
 
     .detail-link-box {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
       border-radius: 14px;
       padding: 14px;
       margin-bottom: 14px;
     }
 
     .detail-link-url {
-      font-size: 12px;
-      color: #065f46;
-      word-break: break-all;
+      font-size: 13px;
+      font-weight: 700;
+      color: #78350f;
+      line-height: 1.5;
       margin-bottom: 10px;
     }
 
@@ -510,6 +511,17 @@
       cursor: pointer;
       font-size: 12px;
       font-weight: 700;
+    }
+
+    .notice-modal-text {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #374151;
+      margin-bottom: 16px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      padding: 14px;
+      border-radius: 14px;
     }
 
     @media (max-width: 520px) {
@@ -581,6 +593,25 @@
     </div>
     <div>Pi Places — دليل مجتمعي خدمي لمستخدمي وتطبيقات Pi Network</div>
   </footer>
+
+  <!-- نافذة تنبيه إغلاق الشبكة الرئيسية عند فتح صفحة التطبيق -->
+  <div class="modal-backdrop" id="mainnetClosedModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="mainnetModalTitle">تنبيه بخصوص فتح صفحة التطبيق</h2>
+        <button type="button" class="btn btn-outline" onclick="closeMainnetModal()">إغلاق</button>
+      </div>
+      <div class="notice-modal-text">
+        هذه الخاصية غير شغالة دلوقتي نظراً لإغلاق الشبكة الرئيسية.
+      </div>
+      <div class="place-actions">
+        <button type="button" class="btn btn-purple" style="flex:1" onclick="openDetailFromNotice()">
+          عرض موقع المكان على الخريطة
+        </button>
+        <button type="button" class="btn btn-outline" onclick="closeMainnetModal()">حسناً</button>
+      </div>
+    </div>
+  </div>
 
   <!-- نافذة إضافة مكان أو تطبيق -->
   <div class="modal-backdrop" id="addModal">
@@ -706,8 +737,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "pi_places_directory_v4";
-    const FAV_KEY = "pi_places_favorites_v4";
+    const STORAGE_KEY = "pi_places_directory_v5";
+    const FAV_KEY = "pi_places_favorites_v5";
 
     const DEFAULT_PLACES = [
       {
@@ -926,6 +957,7 @@
     let currentLang = "ar";
     let currentCategory = "all";
     let currentDetailId = null;
+    let pendingNoticePlaceId = null;
     let piUser = null;
     let detailMapInstance = null;
 
@@ -1022,31 +1054,25 @@
       }
     }
 
-    function openTargetApp(event, id, rawUrl) {
-      if (event) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-      if (!isValidUrl(rawUrl)) {
-        showToast("لا يوجد رابط خارجي مضاف لهذا العنصر، يمكنك استعراض موقعه على الخريطة.");
-        openPlaceDetail(id, true);
-        return false;
-      }
+    function triggerMainnetClosedNotice(id, placeName) {
+      pendingNoticePlaceId = id;
+      document.getElementById("mainnetModalTitle").textContent = placeName
+        ? `فتح صفحة: ${placeName}`
+        : "تنبيه بخصوص فتح صفحة التطبيق";
+      document.getElementById("mainnetClosedModal").classList.add("open");
+      showToast("هذه الخاصية غير شغالة دلوقتي نظراً لإغلاق الشبكة الرئيسية.");
+    }
 
-      const places = loadPlaces();
-      const idx = places.findIndex((p) => p.id === id);
-      if (idx !== -1) {
-        places[idx].views = Number(places[idx].views || 0) + 1;
-        savePlaces(places);
-        renderPlaces();
-      }
+    function closeMainnetModal() {
+      document.getElementById("mainnetClosedModal").classList.remove("open");
+    }
 
-      const cleanUrl = rawUrl.trim();
-      const openedWin = window.open(cleanUrl, "_blank", "noopener,noreferrer");
-      if (!openedWin) {
-        window.location.assign(cleanUrl);
+    function openDetailFromNotice() {
+      const targetId = pendingNoticePlaceId;
+      closeMainnetModal();
+      if (targetId) {
+        openPlaceDetail(targetId, true);
       }
-      return false;
     }
 
     function updateFeePreview() {
@@ -1102,7 +1128,6 @@
       container.innerHTML = filtered
         .map((p) => {
           const isFav = favs.includes(p.id);
-          const hasApp = isValidUrl(p.appUrl);
           const ratingVal = Number(p.rating || 4.5).toFixed(1);
           const viewsVal = Number(p.views || 0);
           const browserLabel = p.inPiBrowser !== false ? "Pi Browser • Testnet" : "صفحة ويب";
@@ -1129,7 +1154,9 @@
                 <button type="button" class="btn btn-purple" onclick="openPlaceDetail('${escapeHtml(p.id)}')">
                   عرض الخريطة والتفاصيل
                 </button>
-                ${hasApp ? `<button type="button" class="btn btn-green" onclick="openTargetApp(event, '${escapeHtml(p.id)}', '${escapeHtml(p.appUrl.trim())}')">فتح الصفحة / التطبيق</button>` : ""}
+                <button type="button" class="btn btn-green" onclick="triggerMainnetClosedNotice('${escapeHtml(p.id)}', '${escapeHtml(p.name)}')">
+                  فتح الصفحة / التطبيق
+                </button>
                 <button type="button" class="btn btn-outline" onclick="toggleFavorite('${escapeHtml(p.id)}')">
                   ${isFav ? "★ محفوظ" : "☆ حفظ"}
                 </button>
@@ -1353,19 +1380,18 @@
 
       const linkSection = document.getElementById("detailLinkSection");
       if (isValidUrl(place.appUrl)) {
-        const safeUrl = escapeHtml(place.appUrl.trim());
         linkSection.innerHTML = `
           <div class="detail-link-box">
-            <div class="detail-link-url">رابط الصفحة / التطبيق: ${safeUrl}</div>
-            <button type="button" class="btn btn-green" style="width:100%" onclick="openTargetApp(event, '${escapeHtml(place.id)}', '${safeUrl}')">
-              فتح الصفحة أو التطبيق الآن
+            <div class="detail-link-url">هذه الخاصية غير شغالة دلوقتي نظراً لإغلاق الشبكة الرئيسية.</div>
+            <button type="button" class="btn btn-green" style="width:100%" onclick="triggerMainnetClosedNotice('${escapeHtml(place.id)}', '${escapeHtml(place.name)}')">
+              فتح الصفحة / التطبيق
             </button>
           </div>
         `;
       } else {
         linkSection.innerHTML = `
           <div class="no-link-note">
-            هذا المكان مسجل في الدليل بموقعه على الخريطة ويقبل الدفع بعملة Pi دون رابط خارجي مضاف.
+            هذا المكان مسجل في الدليل بموقعه على الخريطة ويقبل الدفع بعملة Pi.
           </div>
         `;
       }
