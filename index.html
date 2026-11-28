@@ -14,6 +14,7 @@
       --accent: #f59e0b;
       --success: #059669;
       --success-dark: #047857;
+      --danger: #dc2626;
       --bg: #f5f3ff;
       --card: #ffffff;
       --text: #1f2937;
@@ -174,6 +175,12 @@
     .btn-purple {
       background: var(--primary);
       color: #fff;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
     }
 
     .btn-outline {
@@ -602,6 +609,14 @@
       resize: vertical;
     }
 
+    .json-textarea {
+      min-height: 170px;
+      font-family: monospace;
+      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+    }
+
     .checkbox-box {
       display: flex;
       align-items: flex-start;
@@ -766,7 +781,7 @@
       </div>
       <div class="tools-row">
         <button type="button" class="tool-mini-btn" id="exportJsonBtn" onclick="exportPlacesBackup()">⬇ نسخ احتياطي JSON</button>
-        <button type="button" class="tool-mini-btn" id="importJsonBtn" onclick="importPlacesBackup()">⬆ استيراد JSON</button>
+        <button type="button" class="tool-mini-btn" id="importJsonBtn" onclick="openImportJsonModal()">⬆ استيراد JSON</button>
         <button type="button" class="tool-mini-btn" id="resetDefaultBtn" onclick="resetDefaultPlaces()">↺ استعادة الافتراضي</button>
       </div>
     </section>
@@ -790,6 +805,24 @@
     </div>
     <div id="footerText">Pi Places — دليل مجتمعي خدمي لمستخدمي وتطبيقات Pi Network</div>
   </footer>
+
+  <!-- نافذة استيراد JSON الداخلية -->
+  <div class="modal-backdrop" id="importJsonModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="importModalTitle">استيراد بيانات JSON</h2>
+        <button type="button" class="btn btn-outline" onclick="closeImportJsonModal()">إغلاق</button>
+      </div>
+      <div class="form-group">
+        <label for="importJsonTextarea" id="importModalHint">الصق كود النسخة الاحتياطية JSON هنا:</label>
+        <textarea id="importJsonTextarea" class="json-textarea" placeholder='{"places":[...],"favorites":[...]}'></textarea>
+      </div>
+      <div class="place-actions">
+        <button type="button" class="btn btn-green" style="flex:1" id="applyImportJsonBtn" onclick="applyImportedJson()">استيراد الآن</button>
+        <button type="button" class="btn btn-outline" onclick="closeImportJsonModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
 
   <!-- نافذة تنبيه إغلاق الشبكة الرئيسية -->
   <div class="modal-backdrop" id="mainnetClosedModal">
@@ -917,6 +950,9 @@
       </div>
 
       <div id="detailLinkSection"></div>
+      <div id="customPlaceActions" style="display:none; margin-top:8px;">
+        <button type="button" class="btn btn-danger" style="width:100%" id="deleteCustomPlaceBtn" onclick="deleteCurrentCustomPlace()">🗑 حذف هذا المكان المضاف</button>
+      </div>
     </div>
   </div>
 
@@ -990,6 +1026,10 @@
         exportJsonBtn: "⬇ نسخ احتياطي JSON",
         importJsonBtn: "⬆ استيراد JSON",
         resetDefaultBtn: "↺ استعادة الافتراضي",
+        importModalTitle: "استيراد بيانات JSON",
+        importModalHint: "الصق كود النسخة الاحتياطية JSON هنا:",
+        applyImportJsonBtn: "استيراد الآن",
+        deleteCustomPlaceBtn: "🗑 حذف هذا المكان المضاف",
         privacy: "سياسة الخصوصية (Privacy Policy)",
         terms: "شروط الاستخدام (Terms of Service)",
         footer: "Pi Places — دليل مجتمعي خدمي لمستخدمي وتطبيقات Pi Network",
@@ -1075,6 +1115,10 @@
         exportJsonBtn: "⬇ Backup JSON",
         importJsonBtn: "⬆ Import JSON",
         resetDefaultBtn: "↺ Reset Default",
+        importModalTitle: "Import JSON Data",
+        importModalHint: "Paste your JSON backup code here:",
+        applyImportJsonBtn: "Import Now",
+        deleteCustomPlaceBtn: "🗑 Delete Custom Place",
         privacy: "Privacy Policy",
         terms: "Terms of Service",
         footer: "Pi Places — Community utility directory for Pi Network users & apps",
@@ -1403,6 +1447,7 @@
     let detailMapInstance = null;
     let allPlacesMapInstance = null;
     let gpsMarkerInstance = null;
+    let routeLineInstance = null;
     let userCoords = null;
     let currentSort = "featured";
 
@@ -1464,13 +1509,25 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(data).then(() => showToast("JSON ✓")).catch(() => showToast(data.slice(0, 120)));
       } else {
-        prompt("JSON:", data);
+        openImportJsonModal(data);
       }
     }
 
-    function importPlacesBackup() {
-      const raw = prompt("JSON:");
-      if (!raw) return;
+    function openImportJsonModal(prefillText = "") {
+      document.getElementById("importJsonTextarea").value = prefillText || "";
+      document.getElementById("importJsonModal").classList.add("open");
+    }
+
+    function closeImportJsonModal() {
+      document.getElementById("importJsonModal").classList.remove("open");
+    }
+
+    function applyImportedJson() {
+      const raw = (document.getElementById("importJsonTextarea").value || "").trim();
+      if (!raw) {
+        showToast("JSON ?");
+        return;
+      }
       try {
         const parsed = JSON.parse(raw);
         const list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.places) ? parsed.places : null);
@@ -1482,8 +1539,9 @@
         if (parsed && Array.isArray(parsed.favorites)) {
           try { localStorage.setItem(FAV_KEY, JSON.stringify(parsed.favorites)); } catch (e) {}
         }
+        closeImportJsonModal();
         renderPlaces();
-        showToast("✓");
+        showToast("JSON ✓");
       } catch (e) {
         showToast("Invalid JSON");
       }
@@ -1561,6 +1619,10 @@
       document.getElementById("exportJsonBtn").textContent = dict.exportJsonBtn || "Backup JSON";
       document.getElementById("importJsonBtn").textContent = dict.importJsonBtn || "Import JSON";
       document.getElementById("resetDefaultBtn").textContent = dict.resetDefaultBtn || "Reset Default";
+      document.getElementById("importModalTitle").textContent = dict.importModalTitle || "Import JSON";
+      document.getElementById("importModalHint").textContent = dict.importModalHint || "Paste JSON:";
+      document.getElementById("applyImportJsonBtn").textContent = dict.applyImportJsonBtn || "Import";
+      document.getElementById("deleteCustomPlaceBtn").textContent = dict.deleteCustomPlaceBtn || "Delete";
     }
 
     function onSortChange() {
@@ -1622,6 +1684,28 @@
       }, 90);
     }
 
+    function drawRouteOnDetailMap(place) {
+      if (!detailMapInstance || !window.L || !userCoords || !place) return;
+      const pLat = Number(place.lat);
+      const pLng = Number(place.lng);
+      if (isNaN(pLat) || isNaN(pLng)) return;
+
+      if (routeLineInstance) {
+        detailMapInstance.removeLayer(routeLineInstance);
+        routeLineInstance = null;
+      }
+
+      routeLineInstance = L.polyline(
+        [
+          [userCoords.lat, userCoords.lng],
+          [pLat, pLng]
+        ],
+        { color: "#5b21b6", weight: 4, dashArray: "8, 6" }
+      ).addTo(detailMapInstance);
+
+      detailMapInstance.fitBounds(routeLineInstance.getBounds(), { padding: [28, 28] });
+    }
+
     function updateDetailDistance(place) {
       const dict = t();
       const badge = document.getElementById("gpsDistanceBadge");
@@ -1630,8 +1714,9 @@
         badge.textContent = `${dict.distPrefix}-- كم`;
         return;
       }
-      const km = getDistanceKm(userCoords.lat, userCoords.lng, Number(place.lat), Number(place.lng)).toFixed(1);
-      badge.textContent = `${dict.distPrefix}${km} كم`;
+      const kmVal = getDistanceKm(userCoords.lat, userCoords.lng, Number(place.lat), Number(place.lng));
+      const mins = Math.max(1, Math.round((kmVal / 65) * 60));
+      badge.textContent = `${dict.distPrefix}${kmVal.toFixed(1)} كم (~${mins} د)`;
     }
 
     function locateUserOnDetailMap() {
@@ -1642,6 +1727,9 @@
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          const places = loadPlaces();
+          const place = places.find((p) => p.id === currentDetailId);
+
           if (detailMapInstance && window.L) {
             if (gpsMarkerInstance) {
               detailMapInstance.removeLayer(gpsMarkerInstance);
@@ -1655,10 +1743,9 @@
               .addTo(detailMapInstance)
               .bindPopup("GPS")
               .openPopup();
-            detailMapInstance.setView([userCoords.lat, userCoords.lng], 13);
+            drawRouteOnDetailMap(place);
           }
-          const places = loadPlaces();
-          const place = places.find((p) => p.id === currentDetailId);
+
           updateDetailDistance(place);
           showToast(`${userCoords.lat.toFixed(4)}, ${userCoords.lng.toFixed(4)}`);
         },
@@ -1675,7 +1762,10 @@
       const url = userCoords
         ? `https://www.google.com/maps/dir/?api=1&origin=${userCoords.lat},${userCoords.lng}&destination=${lat},${lng}&travelmode=driving`
         : `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      const opened = window.open(url, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        showToast(url);
+      }
     }
 
     function copyPlaceCoords() {
@@ -1689,6 +1779,15 @@
       } else {
         showToast(coordsText);
       }
+    }
+
+    function deleteCurrentCustomPlace() {
+      if (!currentDetailId || !String(currentDetailId).startsWith("place-")) return;
+      const places = loadPlaces().filter((p) => p.id !== currentDetailId);
+      savePlaces(places);
+      closeDetailModal();
+      renderPlaces();
+      showToast("🗑 ✓");
     }
 
     async function shareCurrentPlace() {
@@ -2133,6 +2232,8 @@
 
       updateDetailDistance(place);
 
+      document.getElementById("customPlaceActions").style.display = String(place.id).startsWith("place-") ? "block" : "none";
+
       document.getElementById("detailLinkSection").innerHTML = `
         <div class="detail-link-box">
           <div class="detail-link-url">${escapeHtml(dict.mainnetNotice)}</div>
@@ -2149,11 +2250,21 @@
           detailMapInstance = null;
         }
         gpsMarkerInstance = null;
+        routeLineInstance = null;
         const lat = Number(place.lat) || 31.3543;
         const lng = Number(place.lng) || 27.2373;
         detailMapInstance = L.map("detailMap").setView([lat, lng], 13);
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(detailMapInstance);
         L.marker([lat, lng]).addTo(detailMapInstance).bindPopup(escapeHtml(loc.name)).openPopup();
+        if (userCoords) {
+          gpsMarkerInstance = L.circleMarker([userCoords.lat, userCoords.lng], {
+            radius: 8,
+            color: "#1d4ed8",
+            fillColor: "#3b82f6",
+            fillOpacity: 0.9
+          }).addTo(detailMapInstance).bindPopup("GPS");
+          drawRouteOnDetailMap(place);
+        }
       }, 80);
     }
 
