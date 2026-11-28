@@ -40,36 +40,97 @@
     .hero {
       background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
       color: #fff;
-      padding: 24px 16px 32px;
+      padding: 20px 16px 32px;
       text-align: center;
       border-bottom-left-radius: 24px;
       border-bottom-right-radius: 24px;
       box-shadow: 0 8px 24px rgba(76, 29, 149, 0.22);
+      position: relative;
     }
 
-    .lang-switch {
+    .top-bar {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      max-width: 780px;
+      margin: 0 auto 10px;
+      position: relative;
+    }
+
+    .globe-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .globe-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 18px;
       display: inline-flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 4px;
-      border-radius: 999px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
     }
 
-    .lang-btn {
+    .globe-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .globe-btn:active {
+      transform: scale(0.96);
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: 46px;
+      inset-inline-start: 0;
+      width: 220px;
+      max-height: 290px;
+      overflow-y: auto;
+      background: #fff;
+      color: var(--text);
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+      border: 1px solid var(--border);
+      padding: 6px;
+      display: none;
+      z-index: 1200;
+      text-align: start;
+    }
+
+    .lang-menu.open {
+      display: block;
+    }
+
+    .lang-option {
+      width: 100%;
       border: none;
       background: transparent;
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 600;
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 10px;
       font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: start;
     }
 
-    .lang-btn.active {
-      background: #fff;
+    .lang-option:hover {
+      background: #f3f4f6;
+    }
+
+    .lang-option.active {
+      background: #ede9fe;
       color: var(--primary-dark);
+      font-weight: 800;
     }
 
     .hero h1 {
@@ -533,19 +594,53 @@
 </head>
 <body>
   <header class="hero">
-    <div class="lang-switch">
-      <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
-      <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
-      <button type="button" class="lang-btn active" data-lang="ar" onclick="setLang('ar')">العربية</button>
+    <div class="top-bar">
+      <div class="globe-wrapper" id="globeWrapper">
+        <button type="button" class="globe-btn" id="globeBtn" title="Languages" aria-label="Languages" onclick="toggleLangMenu(event)">
+          🌐
+        </button>
+        <div class="lang-menu" id="langMenu">
+          <button type="button" class="lang-option active" data-lang="ar" onclick="selectLanguage('ar')">
+            <span>العربية</span><span>🇪🇬🇸🇦</span>
+          </button>
+          <button type="button" class="lang-option" data-lang="en" onclick="selectLanguage('en')">
+            <span>English</span><span>🇺🇸🇬🇧</span>
+          </button>
+          <button type="button" class="lang-option" data-lang="zh" onclick="selectLanguage('zh')">
+            <span>中文</span><span>🇨🇳</span>
+          </button>
+          <button type="button" class="lang-option" data-lang="fr" onclick="selectLanguage('fr')">
+            <span>Français</span><span>🇫🇷</span>
+          </button>
+          <button type="button" class="lang-option" data-lang="es" onclick="selectLanguage('es')">
+            <span>Español</span><span>🇪🇸🇲🇽</span>
+          </button>
+          <button type="button" class="lang-option" data-lang="de" onclick="selectLanguage('de')">
+            <span>Deutsch</span><span>🇩🇪</span>
+          </button>
+          <button type="button" class="lang-option" data-lang="tr" onclick="selectLanguage('tr')">
+            <span>Türkçe</span><span>🇹🇷</span>
+          </button>
+          <button type="button" class="lang-option" data-lang="hi" onclick="selectLanguage('hi')">
+            <span>हिन्दी</span><span>🇮🇳</span>
+          </button>
+          <button type="button" class="lang-option" data-lang="id" onclick="selectLanguage('id')">
+            <span>Bahasa Indonesia</span><span>🇮🇩</span>
+          </button>
+          <button type="button" class="lang-option" data-lang="ru" onclick="selectLanguage('ru')">
+            <span>Русский</span><span>🇷🇺</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <h1>Pi Places</h1>
     <p id="heroSubtitle">دليل خدمي على Testnet لعرض الصفحات والمتاجر والأماكن والتطبيقات التي تقبل Pi على الخريطة</p>
 
     <div class="hero-actions">
-      <button type="button" class="btn btn-gold" onclick="loginWithPi()">دخول بحساب Pi</button>
-      <button type="button" class="btn btn-green" onclick="openAddModal()">+ أضف مكان أو تطبيق</button>
-      <button type="button" class="btn btn-white" onclick="supportAppPayment()">دعم التطبيق (0.01 Pi)</button>
+      <button type="button" class="btn btn-gold" id="loginBtn" onclick="loginWithPi()">دخول بحساب Pi</button>
+      <button type="button" class="btn btn-green" id="addBtn" onclick="openAddModal()">+ أضف مكان أو تطبيق</button>
+      <button type="button" class="btn btn-white" id="supportBtn" onclick="supportAppPayment()">دعم التطبيق (0.01 Pi)</button>
     </div>
 
     <div class="status-pill" id="piStatus">Testnet — دليل خدمي لمتاجر وتطبيقات Pi Browser</div>
@@ -562,24 +657,7 @@
         placeholder="ابحث باسم المكان أو المتجر أو التطبيق أو المدينة أو الخدمة..."
         oninput="renderPlaces()"
       />
-      <div class="chips" id="categoryChips">
-        <button type="button" class="chip active" data-cat="all" onclick="selectCategory('all')">الكل</button>
-        <button type="button" class="chip" data-cat="featured" onclick="selectCategory('featured')">مميز بالتطبيقات</button>
-        <button type="button" class="chip" data-cat="favorites" onclick="selectCategory('favorites')">المفضلة</button>
-        <button type="button" class="chip" data-cat="restaurants" onclick="selectCategory('restaurants')">مطاعم ومقاهي</button>
-        <button type="button" class="chip" data-cat="clothing" onclick="selectCategory('clothing')">ملابس وأزياء</button>
-        <button type="button" class="chip" data-cat="electronics" onclick="selectCategory('electronics')">إلكترونيات وصيانة</button>
-        <button type="button" class="chip" data-cat="sports" onclick="selectCategory('sports')">ألعاب رياضية ولياقة</button>
-        <button type="button" class="chip" data-cat="cars" onclick="selectCategory('cars')">سيارات ومركبات</button>
-        <button type="button" class="chip" data-cat="travel" onclick="selectCategory('travel')">مواصلات وقطارات وطيران</button>
-        <button type="button" class="chip" data-cat="shopping" onclick="selectCategory('shopping')">تسوق ومتاجر عامة</button>
-        <button type="button" class="chip" data-cat="apps" onclick="selectCategory('apps')">تطبيقات وألعاب</button>
-        <button type="button" class="chip" data-cat="health" onclick="selectCategory('health')">صحة وجمال</button>
-        <button type="button" class="chip" data-cat="realestate" onclick="selectCategory('realestate')">عقارات وسكن</button>
-        <button type="button" class="chip" data-cat="education" onclick="selectCategory('education')">تعليم وكورسات</button>
-        <button type="button" class="chip" data-cat="services" onclick="selectCategory('services')">خدمات عامة</button>
-        <button type="button" class="chip" data-cat="other" onclick="selectCategory('other')">خدمات أخرى</button>
-      </div>
+      <div class="chips" id="categoryChips"></div>
     </section>
 
     <section id="placesList"></section>
@@ -587,11 +665,11 @@
 
   <footer class="app-footer">
     <div class="footer-links">
-      <a href="https://elnagar56.github.io/privacy.html" target="_blank" rel="noopener noreferrer">سياسة الخصوصية (Privacy Policy)</a>
+      <a href="https://elnagar56.github.io/privacy.html" target="_blank" rel="noopener noreferrer" id="privacyLink">سياسة الخصوصية (Privacy Policy)</a>
       <span>•</span>
-      <a href="https://elnagar56.github.io/terms.html" target="_blank" rel="noopener noreferrer">شروط الاستخدام (Terms of Service)</a>
+      <a href="https://elnagar56.github.io/terms.html" target="_blank" rel="noopener noreferrer" id="termsLink">شروط الاستخدام (Terms of Service)</a>
     </div>
-    <div>Pi Places — دليل مجتمعي خدمي لمستخدمي وتطبيقات Pi Network</div>
+    <div id="footerText">Pi Places — دليل مجتمعي خدمي لمستخدمي وتطبيقات Pi Network</div>
   </footer>
 
   <!-- نافذة تنبيه إغلاق الشبكة الرئيسية عند فتح صفحة التطبيق -->
@@ -599,16 +677,16 @@
     <div class="modal-box">
       <div class="modal-header">
         <h2 class="modal-title" id="mainnetModalTitle">تنبيه بخصوص فتح صفحة التطبيق</h2>
-        <button type="button" class="btn btn-outline" onclick="closeMainnetModal()">إغلاق</button>
+        <button type="button" class="btn btn-outline" id="closeNoticeBtn" onclick="closeMainnetModal()">إغلاق</button>
       </div>
-      <div class="notice-modal-text">
+      <div class="notice-modal-text" id="mainnetNoticeBody">
         هذه الخاصية غير شغالة دلوقتي نظراً لإغلاق الشبكة الرئيسية.
       </div>
       <div class="place-actions">
-        <button type="button" class="btn btn-purple" style="flex:1" onclick="openDetailFromNotice()">
+        <button type="button" class="btn btn-purple" style="flex:1" id="openMapFromNoticeBtn" onclick="openDetailFromNotice()">
           عرض موقع المكان على الخريطة
         </button>
-        <button type="button" class="btn btn-outline" onclick="closeMainnetModal()">حسناً</button>
+        <button type="button" class="btn btn-outline" id="okNoticeBtn" onclick="closeMainnetModal()">حسناً</button>
       </div>
     </div>
   </div>
@@ -617,44 +695,30 @@
   <div class="modal-backdrop" id="addModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 class="modal-title">إضافة مكان أو متجر أو تطبيق Pi</h2>
-        <button type="button" class="btn btn-outline" onclick="closeAddModal()">إغلاق</button>
+        <h2 class="modal-title" id="addModalTitle">إضافة مكان أو متجر أو تطبيق Pi</h2>
+        <button type="button" class="btn btn-outline" id="closeAddBtn" onclick="closeAddModal()">إغلاق</button>
       </div>
 
       <form id="addPlaceForm" onsubmit="submitNewPlace(event)">
         <div class="form-group">
-          <label for="placeName">اسم المكان أو المتجر أو التطبيق *</label>
+          <label for="placeName" id="lblName">اسم المكان أو المتجر أو التطبيق *</label>
           <input type="text" id="placeName" required placeholder="مثال: مطعم النخيل أو تطبيق خدمات أو متجر أزياء" />
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="placeCity">المدينة *</label>
+            <label for="placeCity" id="lblCity">المدينة *</label>
             <input type="text" id="placeCity" required placeholder="مثال: مطروح أو القاهرة" />
           </div>
 
           <div class="form-group">
-            <label for="placeCategory">التصنيف *</label>
-            <select id="placeCategory">
-              <option value="apps">تطبيقات وألعاب</option>
-              <option value="restaurants">مطاعم ومقاهي</option>
-              <option value="clothing">ملابس وأزياء</option>
-              <option value="electronics">إلكترونيات وصيانة</option>
-              <option value="sports">ألعاب رياضية ولياقة</option>
-              <option value="cars">سيارات ومركبات</option>
-              <option value="travel">مواصلات وقطارات وطيران</option>
-              <option value="shopping">تسوق ومتاجر عامة</option>
-              <option value="health">صحة وجمال</option>
-              <option value="realestate">عقارات وسكن</option>
-              <option value="education">تعليم وكورسات</option>
-              <option value="services">خدمات عامة</option>
-              <option value="other">خدمات أخرى</option>
-            </select>
+            <label for="placeCategory" id="lblCategory">التصنيف *</label>
+            <select id="placeCategory"></select>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="placeDesc">نبذة مختصرة وما يقدمه (وكيفية الدفع بـ Pi) *</label>
+          <label for="placeDesc" id="lblDesc">نبذة مختصرة وما يقدمه (وكيفية الدفع بـ Pi) *</label>
           <textarea
             id="placeDesc"
             required
@@ -663,7 +727,7 @@
         </div>
 
         <div class="form-group">
-          <label for="placeAppUrl">رابط الصفحة أو التطبيق (اختياري)</label>
+          <label for="placeAppUrl" id="lblUrl">رابط الصفحة أو التطبيق (اختياري)</label>
           <input
             type="url"
             id="placeAppUrl"
@@ -674,32 +738,30 @@
 
         <div class="checkbox-box">
           <input type="checkbox" id="placeFeatured" onchange="updateFeePreview()" />
-          <label for="placeFeatured" style="margin:0; font-weight:600; cursor:pointer;">
+          <label for="placeFeatured" id="lblFeatured" style="margin:0; font-weight:600; cursor:pointer;">
             تفعيل إبراز التطبيق/المكان كمميز في المقدمة (+0.05 Pi) لظهور أقوى وشارة مميز
           </label>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="placeLat">خط العرض (Lat)</label>
+            <label for="placeLat" id="lblLat">خط العرض (Lat)</label>
             <input type="number" step="any" id="placeLat" value="31.3543" />
           </div>
 
           <div class="form-group">
-            <label for="placeLng">خط الطول (Lng)</label>
+            <label for="placeLng" id="lblLng">خط الطول (Lng)</label>
             <input type="number" step="any" id="placeLng" value="27.2373" />
           </div>
         </div>
 
         <div class="form-group">
-          <button type="button" class="btn btn-outline" style="width:100%" onclick="detectLocation()">
+          <button type="button" class="btn btn-outline" style="width:100%" id="detectLocBtn" onclick="detectLocation()">
             تحديد موقعي الحالي تلقائياً
           </button>
         </div>
 
-        <div class="fee-box" id="feePreviewBox">
-          الإدراج الأساسي <strong>مجاني (0 Pi)</strong> — ويمكن تفعيل الإبراز المميز للتطبيقات/المتاجر مقابل <strong>0.05 Pi</strong>.
-        </div>
+        <div class="fee-box" id="feePreviewBox"></div>
 
         <button type="submit" id="submitPlaceBtn" class="btn btn-green" style="width:100%">
           نشر مجاناً في الدليل
@@ -716,13 +778,13 @@
           <h2 class="modal-title" id="detailTitle"></h2>
           <div class="place-meta" id="detailMeta" style="margin-bottom:0"></div>
         </div>
-        <button type="button" class="btn btn-outline" onclick="closeDetailModal()">إغلاق</button>
+        <button type="button" class="btn btn-outline" id="closeDetailBtn" onclick="closeDetailModal()">إغلاق</button>
       </div>
 
       <div class="stats-row" id="detailStats"></div>
 
       <div class="rate-box">
-        <span>قيّم هذا المكان/التطبيق:</span>
+        <span id="rateLabel">قيّم هذا المكان/التطبيق:</span>
         <button type="button" class="star-btn" onclick="ratePlace(5)">★★★★★ (5)</button>
         <button type="button" class="star-btn" onclick="ratePlace(4)">★★★★ (4)</button>
         <button type="button" class="star-btn" onclick="ratePlace(3)">★★★ (3)</button>
@@ -737,8 +799,654 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "pi_places_directory_v5";
-    const FAV_KEY = "pi_places_favorites_v5";
+    const STORAGE_KEY = "pi_places_directory_v6";
+    const FAV_KEY = "pi_places_favorites_v6";
+    const LANG_KEY = "pi_places_lang_v6";
+
+    const RTL_LANGS = new Set(["ar"]);
+
+    const UI_TEXT = {
+      ar: {
+        subtitle: "دليل خدمي على Testnet لعرض الصفحات والمتاجر والأماكن والتطبيقات التي تقبل Pi على الخريطة",
+        login: "دخول بحساب Pi",
+        add: "+ أضف مكان أو تطبيق",
+        support: "دعم التطبيق (0.01 Pi)",
+        statusDefault: "Testnet — دليل خدمي لمتاجر وتطبيقات Pi Browser",
+        statusConnected: "متصل بحساب Pi: @",
+        searchPlaceholder: "ابحث باسم المكان أو المتجر أو التطبيق أو المدينة أو الخدمة...",
+        noResults: "لا توجد أماكن أو تطبيقات مطابقة للتصنيف أو البحث الحالي.",
+        acceptsPi: "يقبل Pi",
+        featuredBadge: "★ مميز",
+        piBrowserBadge: "Pi Browser • Testnet",
+        viewsLabel: "زيارة",
+        ratingsLabel: "تقييم",
+        mapBadge: "📍 خريطة مباشرة",
+        viewMapDetails: "عرض الخريطة والتفاصيل",
+        openAppBtn: "فتح الصفحة / التطبيق",
+        savedBtn: "★ محفوظ",
+        saveBtn: "☆ حفظ",
+        mainnetNotice: "هذه الخاصية غير شغالة دلوقتي نظراً لإغلاق الشبكة الرئيسية.",
+        mainnetTitle: "تنبيه بخصوص فتح صفحة التطبيق",
+        openFromPrefix: "فتح صفحة: ",
+        openMapFromNotice: "عرض موقع المكان على الخريطة",
+        okBtn: "حسناً",
+        closeBtn: "إغلاق",
+        addModalTitle: "إضافة مكان أو متجر أو تطبيق Pi",
+        lblName: "اسم المكان أو المتجر أو التطبيق *",
+        lblCity: "المدينة *",
+        lblCategory: "التصنيف *",
+        lblDesc: "نبذة مختصرة وما يقدمه (وكيفية الدفع بـ Pi) *",
+        lblUrl: "رابط الصفحة أو التطبيق (اختياري)",
+        lblFeatured: "تفعيل إبراز التطبيق/المكان كمميز في المقدمة (+0.05 Pi) لظهور أقوى وشارة مميز",
+        lblLat: "خط العرض (Lat)",
+        lblLng: "خط الطول (Lng)",
+        detectLocBtn: "تحديد موقعي الحالي تلقائياً",
+        feeFree: "الإدراج الأساسي <strong>مجاني (0 Pi)</strong> — ويمكن تفعيل الإبراز المميز للتطبيقات/المتاجر مقابل <strong>0.05 Pi</strong>.",
+        feePaid: "إبراز مميز للتطبيق/المكان: الرسوم <strong>0.05 Pi</strong> (ظهور في المقدمة + شارة مميز + أولوية في التصفح).",
+        submitFree: "نشر مجاناً في الدليل",
+        submitPaid: "دفع 0.05 Pi ونشر مميز",
+        rateLabel: "قيّم هذا المكان/التطبيق:",
+        featuredItem: "★ تطبيق/مكان مميز",
+        standardItem: "إدراج قياسي",
+        privacy: "سياسة الخصوصية (Privacy Policy)",
+        terms: "شروط الاستخدام (Terms of Service)",
+        footer: "Pi Places — دليل مجتمعي خدمي لمستخدمي وتطبيقات Pi Network",
+        cats: {
+          all: "الكل",
+          featured: "مميز بالتطبيقات",
+          favorites: "المفضلة",
+          restaurants: "مطاعم ومقاهي",
+          clothing: "ملابس وأزياء",
+          electronics: "إلكترونيات وصيانة",
+          sports: "ألعاب رياضية ولياقة",
+          cars: "سيارات ومركبات",
+          travel: "مواصلات وقطارات وطيران",
+          shopping: "تسوق ومتاجر عامة",
+          apps: "تطبيقات وألعاب",
+          health: "صحة وجمال",
+          realestate: "عقارات وسكن",
+          education: "تعليم وكورسات",
+          services: "خدمات عامة",
+          other: "خدمات أخرى"
+        }
+      },
+      en: {
+        subtitle: "Testnet utility directory for pages, stores, places, and apps accepting Pi on the map",
+        login: "Sign in with Pi",
+        add: "+ Add Place or App",
+        support: "Support App (0.01 Pi)",
+        statusDefault: "Testnet — Utility directory for Pi Browser stores & apps",
+        statusConnected: "Connected with Pi: @",
+        searchPlaceholder: "Search place, store, app, city, or service...",
+        noResults: "No places or apps match the current filter or search.",
+        acceptsPi: "Accepts Pi",
+        featuredBadge: "★ Featured",
+        piBrowserBadge: "Pi Browser • Testnet",
+        viewsLabel: "views",
+        ratingsLabel: "ratings",
+        mapBadge: "📍 Live Map",
+        viewMapDetails: "View Map & Details",
+        openAppBtn: "Open Page / App",
+        savedBtn: "★ Saved",
+        saveBtn: "☆ Save",
+        mainnetNotice: "This feature is currently unavailable due to Mainnet closure.",
+        mainnetTitle: "App Page Notice",
+        openFromPrefix: "Open: ",
+        openMapFromNotice: "View Location on Map",
+        okBtn: "OK",
+        closeBtn: "Close",
+        addModalTitle: "Add Pi Place, Store, or App",
+        lblName: "Place, Store, or App Name *",
+        lblCity: "City *",
+        lblCategory: "Category *",
+        lblDesc: "Short description & how Pi is accepted *",
+        lblUrl: "Page or App URL (optional)",
+        lblFeatured: "Highlight as Featured at top (+0.05 Pi) for stronger visibility & badge",
+        lblLat: "Latitude (Lat)",
+        lblLng: "Longitude (Lng)",
+        detectLocBtn: "Detect Current Location",
+        feeFree: "Standard listing is <strong>Free (0 Pi)</strong> — Featured placement is <strong>0.05 Pi</strong>.",
+        feePaid: "Featured highlight: Fee is <strong>0.05 Pi</strong> (Top placement + Featured badge + Priority).",
+        submitFree: "Publish Free to Directory",
+        submitPaid: "Pay 0.05 Pi & Publish Featured",
+        rateLabel: "Rate this place/app:",
+        featuredItem: "★ Featured item",
+        standardItem: "Standard listing",
+        privacy: "Privacy Policy",
+        terms: "Terms of Service",
+        footer: "Pi Places — Community utility directory for Pi Network users & apps",
+        cats: {
+          all: "All",
+          featured: "Featured Apps",
+          favorites: "Favorites",
+          restaurants: "Restaurants & Cafes",
+          clothing: "Clothing & Fashion",
+          electronics: "Electronics & Repair",
+          sports: "Sports & Fitness",
+          cars: "Cars & Vehicles",
+          travel: "Transit, Rail & Air",
+          shopping: "Shopping & Stores",
+          apps: "Apps & Games",
+          health: "Health & Beauty",
+          realestate: "Real Estate & Housing",
+          education: "Education & Courses",
+          services: "Public Services",
+          other: "Other Services"
+        }
+      },
+      zh: {
+        subtitle: "Testnet 实用目录：在地图上查看接受 Pi 的页面、门店、地点与应用",
+        login: "使用 Pi 登录",
+        add: "+ 添加地点或应用",
+        support: "支持应用 (0.01 Pi)",
+        statusDefault: "Testnet — Pi Browser 门店与应用实用目录",
+        statusConnected: "已连接 Pi 账号: @",
+        searchPlaceholder: "搜索地点、门店、应用、城市或服务...",
+        noResults: "没有符合当前分类或搜索条件的地点或应用。",
+        acceptsPi: "支持 Pi",
+        featuredBadge: "★ 精选",
+        piBrowserBadge: "Pi Browser • Testnet",
+        viewsLabel: "次访问",
+        ratingsLabel: "条评价",
+        mapBadge: "📍 实时地图",
+        viewMapDetails: "查看地图与详情",
+        openAppBtn: "打开页面 / 应用",
+        savedBtn: "★ 已收藏",
+        saveBtn: "☆ 收藏",
+        mainnetNotice: "由于主网关闭，此功能目前暂不可用。",
+        mainnetTitle: "打开应用页面提示",
+        openFromPrefix: "打开: ",
+        openMapFromNotice: "在地图上查看位置",
+        okBtn: "确定",
+        closeBtn: "关闭",
+        addModalTitle: "添加 Pi 地点、门店或应用",
+        lblName: "地点、门店或应用名称 *",
+        lblCity: "城市 *",
+        lblCategory: "分类 *",
+        lblDesc: "简介与 Pi 支付说明 *",
+        lblUrl: "页面或应用链接（可选）",
+        lblFeatured: "置顶精选展示（+0.05 Pi），获得更高曝光与精选徽章",
+        lblLat: "纬度 (Lat)",
+        lblLng: "经度 (Lng)",
+        detectLocBtn: "自动获取当前位置",
+        feeFree: "基础收录<strong>免费 (0 Pi)</strong> — 精选推广费用为 <strong>0.05 Pi</strong>。",
+        feePaid: "精选推广：费用为 <strong>0.05 Pi</strong>（置顶展示 + 精选徽章 + 优先排序）。",
+        submitFree: "免费发布到目录",
+        submitPaid: "支付 0.05 Pi 并精选发布",
+        rateLabel: "评价此地点/应用:",
+        featuredItem: "★ 精选项目",
+        standardItem: "标准收录",
+        privacy: "隐私政策 (Privacy Policy)",
+        terms: "服务条款 (Terms of Service)",
+        footer: "Pi Places — 面向 Pi Network 用户与应用的社区实用目录",
+        cats: {
+          all: "全部",
+          featured: "精选应用",
+          favorites: "收藏夹",
+          restaurants: "餐饮与咖啡",
+          clothing: "服装与时尚",
+          electronics: "电子与维修",
+          sports: "运动与健身",
+          cars: "汽车与车辆",
+          travel: "交通铁路与航空",
+          shopping: "购物与综合商店",
+          apps: "应用与游戏",
+          health: "健康与美容",
+          realestate: "房产与住宿",
+          education: "教育与课程",
+          services: "公共服务",
+          other: "其他服务"
+        }
+      },
+      fr: {
+        subtitle: "Annuaire utilitaire sur Testnet pour pages, boutiques, lieux et apps acceptant Pi sur la carte",
+        login: "Connexion avec Pi",
+        add: "+ Ajouter lieu ou app",
+        support: "Soutenir l'app (0.01 Pi)",
+        statusDefault: "Testnet — Annuaire utilitaire pour boutiques et apps Pi Browser",
+        statusConnected: "Connecté avec Pi : @",
+        searchPlaceholder: "Rechercher un lieu, boutique, app, ville ou service...",
+        noResults: "Aucun lieu ou application ne correspond au filtre ou à la recherche.",
+        acceptsPi: "Accepte Pi",
+        featuredBadge: "★ À la une",
+        piBrowserBadge: "Pi Browser • Testnet",
+        viewsLabel: "vues",
+        ratingsLabel: "avis",
+        mapBadge: "📍 Carte en direct",
+        viewMapDetails: "Carte et détails",
+        openAppBtn: "Ouvrir page / app",
+        savedBtn: "★ Enregistré",
+        saveBtn: "☆ Enregistrer",
+        mainnetNotice: "Cette fonctionnalité est actuellement indisponible en raison de la fermeture du Mainnet.",
+        mainnetTitle: "Avis d'ouverture de page",
+        openFromPrefix: "Ouvrir : ",
+        openMapFromNotice: "Voir sur la carte",
+        okBtn: "OK",
+        closeBtn: "Fermer",
+        addModalTitle: "Ajouter un lieu, boutique ou app Pi",
+        lblName: "Nom du lieu, de la boutique ou de l'app *",
+        lblCity: "Ville *",
+        lblCategory: "Catégorie *",
+        lblDesc: "Brève description et paiement en Pi *",
+        lblUrl: "URL de la page ou de l'app (optionnel)",
+        lblFeatured: "Mise en avant en tête (+0.05 Pi) avec badge et priorité",
+        lblLat: "Latitude (Lat)",
+        lblLng: "Longitude (Lng)",
+        detectLocBtn: "Détecter ma position",
+        feeFree: "L'ajout standard est <strong>gratuit (0 Pi)</strong> — Mise en avant : <strong>0.05 Pi</strong>.",
+        feePaid: "Mise en avant : tarif <strong>0.05 Pi</strong> (Tête de liste + badge + priorité).",
+        submitFree: "Publier gratuitement",
+        submitPaid: "Payer 0.05 Pi et publier",
+        rateLabel: "Noter ce lieu/app :",
+        featuredItem: "★ Élément mis en avant",
+        standardItem: "Inscription standard",
+        privacy: "Politique de confidentialité",
+        terms: "Conditions d'utilisation",
+        footer: "Pi Places — Annuaire communautaire pour utilisateurs et apps Pi Network",
+        cats: {
+          all: "Tout",
+          featured: "Apps à la une",
+          favorites: "Favoris",
+          restaurants: "Restaurants et cafés",
+          clothing: "Vêtements et mode",
+          electronics: "Électronique et réparation",
+          sports: "Sports et fitness",
+          cars: "Voitures et véhicules",
+          travel: "Transports, rail et air",
+          shopping: "Achats et boutiques",
+          apps: "Apps et jeux",
+          health: "Santé et beauté",
+          realestate: "Immobilier et logement",
+          education: "Éducation et cours",
+          services: "Services publics",
+          other: "Autres services"
+        }
+      },
+      es: {
+        subtitle: "Directorio de utilidad en Testnet para páginas, tiendas, lugares y apps que aceptan Pi en el mapa",
+        login: "Iniciar sesión con Pi",
+        add: "+ Añadir lugar o app",
+        support: "Apoyar app (0.01 Pi)",
+        statusDefault: "Testnet — Directorio para tiendas y apps en Pi Browser",
+        statusConnected: "Conectado con Pi: @",
+        searchPlaceholder: "Buscar lugar, tienda, app, ciudad o servicio...",
+        noResults: "No hay lugares o apps que coincidan con el filtro o búsqueda.",
+        acceptsPi: "Acepta Pi",
+        featuredBadge: "★ Destacado",
+        piBrowserBadge: "Pi Browser • Testnet",
+        viewsLabel: "visitas",
+        ratingsLabel: "reseñas",
+        mapBadge: "📍 Mapa en vivo",
+        viewMapDetails: "Ver mapa y detalles",
+        openAppBtn: "Abrir página / app",
+        savedBtn: "★ Guardado",
+        saveBtn: "☆ Guardar",
+        mainnetNotice: "Esta función no está disponible actualmente debido al cierre de la red principal (Mainnet).",
+        mainnetTitle: "Aviso sobre abrir página",
+        openFromPrefix: "Abrir: ",
+        openMapFromNotice: "Ver ubicación en el mapa",
+        okBtn: "Aceptar",
+        closeBtn: "Cerrar",
+        addModalTitle: "Añadir lugar, tienda o app Pi",
+        lblName: "Nombre del lugar, tienda o app *",
+        lblCity: "Ciudad *",
+        lblCategory: "Categoría *",
+        lblDesc: "Descripción breve y cómo se paga con Pi *",
+        lblUrl: "URL de la página o app (opcional)",
+        lblFeatured: "Destacar arriba (+0.05 Pi) para mayor visibilidad e insignia",
+        lblLat: "Latitud (Lat)",
+        lblLng: "Longitud (Lng)",
+        detectLocBtn: "Detectar ubicación actual",
+        feeFree: "El registro estándar es <strong>gratis (0 Pi)</strong> — Destacado: <strong>0.05 Pi</strong>.",
+        feePaid: "Destacado: tarifa de <strong>0.05 Pi</strong> (Arriba + insignia + prioridad).",
+        submitFree: "Publicar gratis",
+        submitPaid: "Pagar 0.05 Pi y destacar",
+        rateLabel: "Calificar este lugar/app:",
+        featuredItem: "★ Destacado",
+        standardItem: "Registro estándar",
+        privacy: "Política de privacidad",
+        terms: "Términos de servicio",
+        footer: "Pi Places — Directorio comunitario para usuarios y apps de Pi Network",
+        cats: {
+          all: "Todo",
+          featured: "Apps destacadas",
+          favorites: "Favoritos",
+          restaurants: "Restaurantes y cafés",
+          clothing: "Ropa y moda",
+          electronics: "Electrónica y reparación",
+          sports: "Deportes y fitness",
+          cars: "Autos y vehículos",
+          travel: "Transporte, tren y aire",
+          shopping: "Compras y tiendas",
+          apps: "Apps y juegos",
+          health: "Salud y belleza",
+          realestate: "Inmuebles y vivienda",
+          education: "Educación y cursos",
+          services: "Servicios generales",
+          other: "Otros servicios"
+        }
+      },
+      de: {
+        subtitle: "Testnet-Verzeichnis für Seiten, Shops, Orte und Apps mit Pi-Zahlung auf der Karte",
+        login: "Mit Pi anmelden",
+        add: "+ Ort oder App hinzufügen",
+        support: "App unterstützen (0.01 Pi)",
+        statusDefault: "Testnet — Verzeichnis für Pi Browser Shops & Apps",
+        statusConnected: "Verbunden mit Pi: @",
+        searchPlaceholder: "Nach Ort, Shop, App, Stadt oder Service suchen...",
+        noResults: "Keine Orte oder Apps für den aktuellen Filter oder die Suche gefunden.",
+        acceptsPi: "Akzeptiert Pi",
+        featuredBadge: "★ Hervorgehoben",
+        piBrowserBadge: "Pi Browser • Testnet",
+        viewsLabel: "Aufrufe",
+        ratingsLabel: "Bewertungen",
+        mapBadge: "📍 Live-Karte",
+        viewMapDetails: "Karte & Details",
+        openAppBtn: "Seite / App öffnen",
+        savedBtn: "★ Gespeichert",
+        saveBtn: "☆ Merken",
+        mainnetNotice: "Diese Funktion ist derzeit aufgrund der Schließung des Mainnets nicht verfügbar.",
+        mainnetTitle: "Hinweis zum Öffnen",
+        openFromPrefix: "Öffnen: ",
+        openMapFromNotice: "Auf Karte anzeigen",
+        okBtn: "OK",
+        closeBtn: "Schließen",
+        addModalTitle: "Pi-Ort, Shop oder App hinzufügen",
+        lblName: "Name des Orts, Shops oder der App *",
+        lblCity: "Stadt *",
+        lblCategory: "Kategorie *",
+        lblDesc: "Kurzbeschreibung & Pi-Zahlung *",
+        lblUrl: "Seiten- oder App-URL (optional)",
+        lblFeatured: "Oben hervorheben (+0.05 Pi) für mehr Sichtbarkeit & Badge",
+        lblLat: "Breitengrad (Lat)",
+        lblLng: "Längengrad (Lng)",
+        detectLocBtn: "Aktuellen Standort erkennen",
+        feeFree: "Standardeintrag ist <strong>kostenlos (0 Pi)</strong> — Hervorhebung: <strong>0.05 Pi</strong>.",
+        feePaid: "Hervorhebung: Gebühr <strong>0.05 Pi</strong> (Top-Platz + Badge + Priorität).",
+        submitFree: "Kostenlos veröffentlichen",
+        submitPaid: "0.05 Pi zahlen & hervorheben",
+        rateLabel: "Ort/App bewerten:",
+        featuredItem: "★ Hervorgehoben",
+        standardItem: "Standardeintrag",
+        privacy: "Datenschutz",
+        terms: "Nutzungsbedingungen",
+        footer: "Pi Places — Community-Verzeichnis für Pi Network Nutzer & Apps",
+        cats: {
+          all: "Alle",
+          featured: "Top-Apps",
+          favorites: "Favoriten",
+          restaurants: "Restaurants & Cafés",
+          clothing: "Kleidung & Mode",
+          electronics: "Elektronik & Reparatur",
+          sports: "Sport & Fitness",
+          cars: "Autos & Fahrzeuge",
+          travel: "Verkehr, Bahn & Flug",
+          shopping: "Einkaufen & Shops",
+          apps: "Apps & Spiele",
+          health: "Gesundheit & Beauty",
+          realestate: "Immobilien & Wohnen",
+          education: "Bildung & Kurse",
+          services: "Öffentliche Dienste",
+          other: "Weitere Dienste"
+        }
+      },
+      tr: {
+        subtitle: "Haritada Pi kabul eden sayfalar, mağazalar, yerler ve uygulamalar için Testnet rehberi",
+        login: "Pi ile Giriş Yap",
+        add: "+ Yer veya Uygulama Ekle",
+        support: "Uygulamayı Destekle (0.01 Pi)",
+        statusDefault: "Testnet — Pi Browser mağaza ve uygulama rehberi",
+        statusConnected: "Pi ile bağlı: @",
+        searchPlaceholder: "Yer, mağaza, uygulama, şehir veya hizmet ara...",
+        noResults: "Geçerli filtre veya aramayla eşleşen yer veya uygulama yok.",
+        acceptsPi: "Pi Kabul Eder",
+        featuredBadge: "★ Öne Çıkan",
+        piBrowserBadge: "Pi Browser • Testnet",
+        viewsLabel: "görüntülenme",
+        ratingsLabel: "puan",
+        mapBadge: "📍 Canlı Harita",
+        viewMapDetails: "Harita ve Detaylar",
+        openAppBtn: "Sayfayı / Uygulamayı Aç",
+        savedBtn: "★ Kaydedildi",
+        saveBtn: "☆ Kaydet",
+        mainnetNotice: "Ana ağın (Mainnet) kapalı olması nedeniyle bu özellik şu anda çalışmıyor.",
+        mainnetTitle: "Sayfa Açma Uyarısı",
+        openFromPrefix: "Aç: ",
+        openMapFromNotice: "Haritada Konumu Gör",
+        okBtn: "Tamam",
+        closeBtn: "Kapat",
+        addModalTitle: "Pi Yer, Mağaza veya Uygulama Ekle",
+        lblName: "Yer, Mağaza veya Uygulama Adı *",
+        lblCity: "Şehir *",
+        lblCategory: "Kategori *",
+        lblDesc: "Kısa açıklama ve Pi ödeme bilgisi *",
+        lblUrl: "Sayfa veya Uygulama Bağlantısı (isteğe bağlı)",
+        lblFeatured: "Üstte öne çıkar (+0.05 Pi) ile daha fazla görünürlük ve rozet",
+        lblLat: "Enlem (Lat)",
+        lblLng: "Boylam (Lng)",
+        detectLocBtn: "Mevcut Konumu Bul",
+        feeFree: "Standart kayıt <strong>ücretsizdir (0 Pi)</strong> — Öne çıkarma: <strong>0.05 Pi</strong>.",
+        feePaid: "Öne çıkarma: Ücret <strong>0.05 Pi</strong> (Üst sıra + rozet + öncelik).",
+        submitFree: "Rehbere Ücretsiz Ekle",
+        submitPaid: "0.05 Pi Öde ve Öne Çıkar",
+        rateLabel: "Bu yeri/uygulamayı puanla:",
+        featuredItem: "★ Öne çıkan öğe",
+        standardItem: "Standart kayıt",
+        privacy: "Gizlilik Politikası",
+        terms: "Kullanım Şartları",
+        footer: "Pi Places — Pi Network kullanıcıları ve uygulamaları için rehber",
+        cats: {
+          all: "Tümü",
+          featured: "Öne Çıkan Uygulamalar",
+          favorites: "Favoriler",
+          restaurants: "Restoran ve Kafeler",
+          clothing: "Giyim ve Moda",
+          electronics: "Elektronik ve Tamir",
+          sports: "Spor ve Fitness",
+          cars: "Araçlar ve Otomotiv",
+          travel: "Ulaşım, Tren ve Uçuş",
+          shopping: "Alışveriş ve Mağazalar",
+          apps: "Uygulamalar ve Oyunlar",
+          health: "Sağlık ve Güzellik",
+          realestate: "Emlak ve Konut",
+          education: "Eğitim ve Kurslar",
+          services: "Genel Hizmetler",
+          other: "Diğer Hizmetler"
+        }
+      },
+      hi: {
+        subtitle: "मानचित्र पर Pi स्वीकार करने वाले पृष्ठों, स्टोर, स्थानों और ऐप्स के लिए Testnet निर्देशिका",
+        login: "Pi से लॉगिन करें",
+        add: "+ स्थान या ऐप जोड़ें",
+        support: "ऐप का समर्थन करें (0.01 Pi)",
+        statusDefault: "Testnet — Pi Browser स्टोर और ऐप्स निर्देशिका",
+        statusConnected: "Pi से जुड़ा है: @",
+        searchPlaceholder: "स्थान, स्टोर, ऐप, शहर या सेवा खोजें...",
+        noResults: "वर्तमान फ़िल्टर या खोज से कोई स्थान या ऐप मेल नहीं खाता।",
+        acceptsPi: "Pi स्वीकार्य",
+        featuredBadge: "★ विशेष",
+        piBrowserBadge: "Pi Browser • Testnet",
+        viewsLabel: "बार देखा गया",
+        ratingsLabel: "रेटिंग",
+        mapBadge: "📍 लाइव मानचित्र",
+        viewMapDetails: "मानचित्र और विवरण देखें",
+        openAppBtn: "पृष्ठ / ऐप खोलें",
+        savedBtn: "★ सहेजा गया",
+        saveBtn: "☆ सहेजें",
+        mainnetNotice: "मेननेट बंद होने के कारण यह सुविधा फिलहाल काम नहीं कर रही है।",
+        mainnetTitle: "पृष्ठ खोलने की सूचना",
+        openFromPrefix: "खोलें: ",
+        openMapFromNotice: "मानचित्र पर स्थान देखें",
+        okBtn: "ठीक है",
+        closeBtn: "बंद करें",
+        addModalTitle: "Pi स्थान, स्टोर या ऐप जोड़ें",
+        lblName: "स्थान, स्टोर या ऐप का नाम *",
+        lblCity: "शहर *",
+        lblCategory: "श्रेणी *",
+        lblDesc: "संक्षिप्त विवरण और Pi भुगतान विधि *",
+        lblUrl: "पृष्ठ या ऐप URL (वैकल्पिक)",
+        lblFeatured: "शीर्ष पर विशेष दिखाएं (+0.05 Pi) बेहतर दृश्यता और बैज के लिए",
+        lblLat: "अक्षांश (Lat)",
+        lblLng: "देशांतर (Lng)",
+        detectLocBtn: "वर्तमान स्थान पहचानें",
+        feeFree: "सामान्य सूची <strong>निःशुल्क (0 Pi)</strong> है — विशेष हाइलाइट: <strong>0.05 Pi</strong>।",
+        feePaid: "विशेष हाइलाइट: शुल्क <strong>0.05 Pi</strong> (शीर्ष स्थान + बैज + प्राथमिकता)।",
+        submitFree: "निःशुल्क प्रकाशित करें",
+        submitPaid: "0.05 Pi भुगतान करें और विशेष प्रकाशित करें",
+        rateLabel: "इस स्थान/ऐप को रेट करें:",
+        featuredItem: "★ विशेष आइटम",
+        standardItem: "सामान्य सूची",
+        privacy: "गोपनीयता नीति",
+        terms: "सेवा की शर्तें",
+        footer: "Pi Places — Pi Network उपयोगकर्ताओं और ऐप्स के लिए सामुदायिक निर्देशिका",
+        cats: {
+          all: "सभी",
+          featured: "विशेष ऐप्स",
+          favorites: "पसंदीदा",
+          restaurants: "रेस्तरां और कैफ़े",
+          clothing: "कपड़े और फ़ैशन",
+          electronics: "इलेक्ट्रॉनिक्स और मरम्मत",
+          sports: "खेल और फ़िटनेस",
+          cars: "कार और वाहन",
+          travel: "परिवहन, रेल और उड़ान",
+          shopping: "खरीदारी और स्टोर",
+          apps: "ऐप्स और गेम्स",
+          health: "स्वास्थ्य और सौंदर्य",
+          realestate: "रियल एस्टेट और आवास",
+          education: "शिक्षा और कोर्स",
+          services: "सार्वजनिक सेवाएं",
+          other: "अन्य सेवाएं"
+        }
+      },
+      id: {
+        subtitle: "Direktori utilitas di Testnet untuk halaman, toko, tempat & app penerima Pi di peta",
+        login: "Masuk dengan Pi",
+        add: "+ Tambah Tempat/App",
+        support: "Dukung App (0.01 Pi)",
+        statusDefault: "Testnet — Direktori toko & app Pi Browser",
+        statusConnected: "Terhubung dengan Pi: @",
+        searchPlaceholder: "Cari tempat, toko, app, kota, atau layanan...",
+        noResults: "Tidak ada tempat atau app yang sesuai dengan filter atau pencarian.",
+        acceptsPi: "Terima Pi",
+        featuredBadge: "★ Unggulan",
+        piBrowserBadge: "Pi Browser • Testnet",
+        viewsLabel: "kunjungan",
+        ratingsLabel: "ulasan",
+        mapBadge: "📍 Peta Langsung",
+        viewMapDetails: "Lihat Peta & Detail",
+        openAppBtn: "Buka Halaman / App",
+        savedBtn: "★ Tersimpan",
+        saveBtn: "☆ Simpan",
+        mainnetNotice: "Fitur ini sedang tidak aktif karena penutupan Mainnet.",
+        mainnetTitle: "Info Buka Halaman",
+        openFromPrefix: "Buka: ",
+        openMapFromNotice: "Lihat Lokasi di Peta",
+        okBtn: "OK",
+        closeBtn: "Tutup",
+        addModalTitle: "Tambah Tempat, Toko, atau App Pi",
+        lblName: "Nama Tempat, Toko, atau App *",
+        lblCity: "Kota *",
+        lblCategory: "Kategori *",
+        lblDesc: "Deskripsi singkat & cara bayar Pi *",
+        lblUrl: "URL Halaman atau App (opsional)",
+        lblFeatured: "Tampilkan sebagai Unggulan di atas (+0.05 Pi) dengan lencana",
+        lblLat: "Lintang (Lat)",
+        lblLng: "Bujur (Lng)",
+        detectLocBtn: "Deteksi Lokasi Saat Ini",
+        feeFree: "Pendaftaran standar <strong>gratis (0 Pi)</strong> — Unggulan: <strong>0.05 Pi</strong>.",
+        feePaid: "Unggulan: Biaya <strong>0.05 Pi</strong> (Posisi atas + lencana + prioritas).",
+        submitFree: "Terbitkan Gratis",
+        submitPaid: "Bayar 0.05 Pi & Terbitkan",
+        rateLabel: "Beri nilai tempat/app ini:",
+        featuredItem: "★ Item unggulan",
+        standardItem: "Pendaftaran standar",
+        privacy: "Kebijakan Privasi",
+        terms: "Ketentuan Layanan",
+        footer: "Pi Places — Direktori komunitas untuk pengguna & app Pi Network",
+        cats: {
+          all: "Semua",
+          featured: "App Unggulan",
+          favorites: "Favorit",
+          restaurants: "Restoran & Kafe",
+          clothing: "Pakaian & Fesyen",
+          electronics: "Elektronik & Servis",
+          sports: "Olahraga & Kebugaran",
+          cars: "Mobil & Kendaraan",
+          travel: "Transportasi, Kereta & Udara",
+          shopping: "Belanja & Toko",
+          apps: "Aplikasi & Game",
+          health: "Kesehatan & Kecantikan",
+          realestate: "Properti & Hunian",
+          education: "Edukasi & Kursus",
+          services: "Layanan Umum",
+          other: "Layanan Lainnya"
+        }
+      },
+      ru: {
+        subtitle: "Каталог в Testnet для страниц, магазинов, мест и приложений с оплатой Pi на карте",
+        login: "Войти через Pi",
+        add: "+ Добавить место/app",
+        support: "Поддержать app (0.01 Pi)",
+        statusDefault: "Testnet — Каталог магазинов и приложений Pi Browser",
+        statusConnected: "Подключен Pi аккаунт: @",
+        searchPlaceholder: "Поиск места, магазина, приложения, города или услуги...",
+        noResults: "Нет мест или приложений, подходящих под фильтр или поиск.",
+        acceptsPi: "Принимает Pi",
+        featuredBadge: "★ Топ",
+        piBrowserBadge: "Pi Browser • Testnet",
+        viewsLabel: "просмотров",
+        ratingsLabel: "оценок",
+        mapBadge: "📍 На карте",
+        viewMapDetails: "Карта и детали",
+        openAppBtn: "Открыть страницу / app",
+        savedBtn: "★ Сохранено",
+        saveBtn: "☆ В избранное",
+        mainnetNotice: "Эта функция сейчас недоступна из-за закрытия основной сети (Mainnet).",
+        mainnetTitle: "Уведомление об открытии",
+        openFromPrefix: "Открыть: ",
+        openMapFromNotice: "Показать на карте",
+        okBtn: "ОК",
+        closeBtn: "Закрыть",
+        addModalTitle: "Добавить место, магазин или app Pi",
+        lblName: "Название места, магазина или app *",
+        lblCity: "Город *",
+        lblCategory: "Категория *",
+        lblDesc: "Краткое описание и оплата в Pi *",
+        lblUrl: "Ссылка на страницу или app (необязательно)",
+        lblFeatured: "Закрепить в топе (+0.05 Pi) для лучшей видимости и значка",
+        lblLat: "Широта (Lat)",
+        lblLng: "Долгота (Lng)",
+        detectLocBtn: "Определить текущее местоположение",
+        feeFree: "Обычное размещение <strong>бесплатно (0 Pi)</strong> — Топ: <strong>0.05 Pi</strong>.",
+        feePaid: "Закрепление в топе: стоимость <strong>0.05 Pi</strong> (Топ + значок + приоритет).",
+        submitFree: "Опубликовать бесплатно",
+        submitPaid: "Оплатить 0.05 Pi и закрепить",
+        rateLabel: "Оцените место/app:",
+        featuredItem: "★ Закреплено",
+        standardItem: "Обычное размещение",
+        privacy: "Политика конфиденциальности",
+        terms: "Условия использования",
+        footer: "Pi Places — Каталог сообщества для пользователей и apps Pi Network",
+        cats: {
+          all: "Все",
+          featured: "Топ приложения",
+          favorites: "Избранное",
+          restaurants: "Рестораны и кафе",
+          clothing: "Одежда и мода",
+          electronics: "Электроника и ремонт",
+          sports: "Спорт и фитнес",
+          cars: "Авто и транспорт",
+          travel: "Транспорт, ж/д и авиа",
+          shopping: "Покупки и магазины",
+          apps: "Приложения и игры",
+          health: "Здоровье и красота",
+          realestate: "Недвижимость и жилье",
+          education: "Обучение и курсы",
+          services: "Общие услуги",
+          other: "Другие услуги"
+        }
+      }
+    };
 
     const DEFAULT_PLACES = [
       {
@@ -938,21 +1646,16 @@
       }
     ];
 
-    const CATEGORY_LABELS = {
-      restaurants: "مطاعم ومقاهي",
-      clothing: "ملابس وأزياء",
-      electronics: "إلكترونيات وصيانة",
-      sports: "ألعاب رياضية ولياقة",
-      cars: "سيارات ومركبات",
-      travel: "مواصلات وقطارات وطيران",
-      shopping: "تسوق ومتاجر عامة",
-      apps: "تطبيقات وألعاب",
-      health: "صحة وجمال",
-      realestate: "عقارات وسكن",
-      education: "تعليم وكورسات",
-      services: "خدمات عامة",
-      other: "خدمات أخرى"
-    };
+    const CHIP_ORDER = [
+      "all", "featured", "favorites", "restaurants", "clothing", "electronics",
+      "sports", "cars", "travel", "shopping", "apps", "health", "realestate",
+      "education", "services", "other"
+    ];
+
+    const FORM_CATEGORIES = [
+      "apps", "restaurants", "clothing", "electronics", "sports", "cars",
+      "travel", "shopping", "health", "realestate", "education", "services", "other"
+    ];
 
     let currentLang = "ar";
     let currentCategory = "all";
@@ -960,6 +1663,15 @@
     let pendingNoticePlaceId = null;
     let piUser = null;
     let detailMapInstance = null;
+
+    function t() {
+      return UI_TEXT[currentLang] || UI_TEXT.ar;
+    }
+
+    function getCategoryLabel(catKey) {
+      const dict = t().cats || UI_TEXT.ar.cats;
+      return dict[catKey] || UI_TEXT.ar.cats[catKey] || catKey;
+    }
 
     function showToast(message) {
       const box = document.getElementById("toastBox");
@@ -971,13 +1683,93 @@
       }, 4500);
     }
 
-    function setLang(lang) {
-      currentLang = lang;
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
+    function toggleLangMenu(event) {
+      if (event) event.stopPropagation();
+      document.getElementById("langMenu").classList.toggle("open");
+    }
+
+    document.addEventListener("click", (event) => {
+      const wrapper = document.getElementById("globeWrapper");
+      const menu = document.getElementById("langMenu");
+      if (wrapper && menu && !wrapper.contains(event.target)) {
+        menu.classList.remove("open");
+      }
+    });
+
+    function selectLanguage(lang) {
+      currentLang = UI_TEXT[lang] ? lang : "ar";
+      try {
+        localStorage.setItem(LANG_KEY, currentLang);
+      } catch (e) {}
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = RTL_LANGS.has(currentLang) ? "rtl" : "ltr";
+
+      document.querySelectorAll(".lang-option").forEach((opt) => {
+        opt.classList.toggle("active", opt.dataset.lang === currentLang);
       });
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      document.documentElement.lang = lang;
+
+      document.getElementById("langMenu").classList.remove("open");
+      applyUITranslations();
+      renderCategoryChips();
+      renderCategorySelect();
+      renderPlaces();
+      updateFeePreview();
+
+      if (currentDetailId) {
+        openPlaceDetail(currentDetailId, false);
+      }
+    }
+
+    function applyUITranslations() {
+      const dict = t();
+      document.getElementById("heroSubtitle").textContent = dict.subtitle;
+      document.getElementById("loginBtn").textContent = dict.login;
+      document.getElementById("addBtn").textContent = dict.add;
+      document.getElementById("supportBtn").textContent = dict.support;
+      document.getElementById("piStatus").textContent = piUser
+        ? `${dict.statusConnected}${piUser.username}`
+        : dict.statusDefault;
+      document.getElementById("searchInput").placeholder = dict.searchPlaceholder;
+      document.getElementById("privacyLink").textContent = dict.privacy;
+      document.getElementById("termsLink").textContent = dict.terms;
+      document.getElementById("footerText").textContent = dict.footer;
+
+      document.getElementById("mainnetNoticeBody").textContent = dict.mainnetNotice;
+      document.getElementById("openMapFromNoticeBtn").textContent = dict.openMapFromNotice;
+      document.getElementById("okNoticeBtn").textContent = dict.okBtn;
+      document.getElementById("closeNoticeBtn").textContent = dict.closeBtn;
+      document.getElementById("closeAddBtn").textContent = dict.closeBtn;
+      document.getElementById("closeDetailBtn").textContent = dict.closeBtn;
+
+      document.getElementById("addModalTitle").textContent = dict.addModalTitle;
+      document.getElementById("lblName").textContent = dict.lblName;
+      document.getElementById("lblCity").textContent = dict.lblCity;
+      document.getElementById("lblCategory").textContent = dict.lblCategory;
+      document.getElementById("lblDesc").textContent = dict.lblDesc;
+      document.getElementById("lblUrl").textContent = dict.lblUrl;
+      document.getElementById("lblFeatured").textContent = dict.lblFeatured;
+      document.getElementById("lblLat").textContent = dict.lblLat;
+      document.getElementById("lblLng").textContent = dict.lblLng;
+      document.getElementById("detectLocBtn").textContent = dict.detectLocBtn;
+      document.getElementById("rateLabel").textContent = dict.rateLabel;
+    }
+
+    function renderCategoryChips() {
+      const chipsContainer = document.getElementById("categoryChips");
+      chipsContainer.innerHTML = CHIP_ORDER.map((cat) => {
+        const activeClass = currentCategory === cat ? "active" : "";
+        return `<button type="button" class="chip ${activeClass}" data-cat="${cat}" onclick="selectCategory('${cat}')">${escapeHtml(getCategoryLabel(cat))}</button>`;
+      }).join("");
+    }
+
+    function renderCategorySelect() {
+      const selectEl = document.getElementById("placeCategory");
+      const prevVal = selectEl.value || "apps";
+      selectEl.innerHTML = FORM_CATEGORIES.map((cat) => {
+        const selected = cat === prevVal ? "selected" : "";
+        return `<option value="${cat}" ${selected}>${escapeHtml(getCategoryLabel(cat))}</option>`;
+      }).join("");
     }
 
     function loadPlaces() {
@@ -1030,9 +1822,7 @@
 
     function selectCategory(cat) {
       currentCategory = cat;
-      document.querySelectorAll(".chip").forEach((chip) => {
-        chip.classList.toggle("active", chip.dataset.cat === cat);
-      });
+      renderCategoryChips();
       renderPlaces();
     }
 
@@ -1055,12 +1845,13 @@
     }
 
     function triggerMainnetClosedNotice(id, placeName) {
+      const dict = t();
       pendingNoticePlaceId = id;
       document.getElementById("mainnetModalTitle").textContent = placeName
-        ? `فتح صفحة: ${placeName}`
-        : "تنبيه بخصوص فتح صفحة التطبيق";
+        ? `${dict.openFromPrefix}${placeName}`
+        : dict.mainnetTitle;
       document.getElementById("mainnetClosedModal").classList.add("open");
-      showToast("هذه الخاصية غير شغالة دلوقتي نظراً لإغلاق الشبكة الرئيسية.");
+      showToast(dict.mainnetNotice);
     }
 
     function closeMainnetModal() {
@@ -1076,6 +1867,7 @@
     }
 
     function updateFeePreview() {
+      const dict = t();
       const isFeatured = document.getElementById("placeFeatured").checked;
       const box = document.getElementById("feePreviewBox");
       const btn = document.getElementById("submitPlaceBtn");
@@ -1084,18 +1876,19 @@
         box.style.background = "#fffbeb";
         box.style.borderColor = "#fcd34d";
         box.style.color = "#78350f";
-        box.innerHTML = "إبراز مميز للتطبيق/المكان: الرسوم <strong>0.05 Pi</strong> (ظهور في المقدمة + شارة مميز + أولوية في التصفح).";
-        btn.textContent = "دفع 0.05 Pi ونشر مميز";
+        box.innerHTML = dict.feePaid;
+        btn.textContent = dict.submitPaid;
       } else {
         box.style.background = "#ecfdf5";
         box.style.borderColor = "#a7f3d0";
         box.style.color = "#065f46";
-        box.innerHTML = "الإدراج الأساسي <strong>مجاني (0 Pi)</strong> — ويمكن تفعيل الإبراز المميز للتطبيقات/المتاجر مقابل <strong>0.05 Pi</strong>.";
-        btn.textContent = "نشر مجاناً في الدليل";
+        box.innerHTML = dict.feeFree;
+        btn.textContent = dict.submitFree;
       }
     }
 
     function renderPlaces() {
+      const dict = t();
       const list = loadPlaces();
       const favs = loadFavorites();
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
@@ -1115,311 +1908,10 @@
           (p.name || "").toLowerCase().includes(q) ||
           (p.city || "").toLowerCase().includes(q) ||
           (p.desc || "").toLowerCase().includes(q) ||
-          (CATEGORY_LABELS[p.category] || "").toLowerCase().includes(q);
+          getCategoryLabel(p.category).toLowerCase().includes(q);
 
         return matchesCat && matchesQuery;
       });
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="place-card"><p class="place-meta">لا توجد أماكن أو تطبيقات مطابقة للتصنيف أو البحث الحالي.</p></div>`;
-        return;
-      }
-
-      container.innerHTML = filtered
-        .map((p) => {
-          const isFav = favs.includes(p.id);
-          const ratingVal = Number(p.rating || 4.5).toFixed(1);
-          const viewsVal = Number(p.views || 0);
-          const browserLabel = p.inPiBrowser !== false ? "Pi Browser • Testnet" : "صفحة ويب";
-
-          return `
-            <article class="place-card ${p.featured ? "featured-card" : ""}">
-              <div class="place-top">
-                <span class="category-badge">${escapeHtml(CATEGORY_LABELS[p.category] || p.category)}</span>
-                <div class="badges-group">
-                  <span class="pi-accept-badge">يقبل Pi</span>
-                  ${p.featured ? `<span class="featured-badge">★ مميز</span>` : ""}
-                  <span class="browser-badge">${escapeHtml(browserLabel)}</span>
-                </div>
-              </div>
-              <h3 class="place-title">${escapeHtml(p.name)}</h3>
-              <div class="place-meta">${escapeHtml(p.city)}</div>
-              <div class="stats-row">
-                <span class="star-text">★ ${ratingVal} (${Number(p.ratingsCount || 1)} تقييم)</span>
-                <span>👁 ${viewsVal} زيارة</span>
-                <span>📍 خريطة مباشرة</span>
-              </div>
-              <p class="place-desc">${escapeHtml(p.desc || "")}</p>
-              <div class="place-actions">
-                <button type="button" class="btn btn-purple" onclick="openPlaceDetail('${escapeHtml(p.id)}')">
-                  عرض الخريطة والتفاصيل
-                </button>
-                <button type="button" class="btn btn-green" onclick="triggerMainnetClosedNotice('${escapeHtml(p.id)}', '${escapeHtml(p.name)}')">
-                  فتح الصفحة / التطبيق
-                </button>
-                <button type="button" class="btn btn-outline" onclick="toggleFavorite('${escapeHtml(p.id)}')">
-                  ${isFav ? "★ محفوظ" : "☆ حفظ"}
-                </button>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-    }
-
-    function ratePlace(stars) {
-      if (!currentDetailId) return;
-      const places = loadPlaces();
-      const idx = places.findIndex((p) => p.id === currentDetailId);
-      if (idx === -1) return;
-
-      const oldCount = Number(places[idx].ratingsCount || 0);
-      const oldRating = Number(places[idx].rating || 4.5);
-      const newCount = oldCount + 1;
-      const newRating = ((oldRating * oldCount) + stars) / newCount;
-
-      places[idx].ratingsCount = newCount;
-      places[idx].rating = Number(newRating.toFixed(1));
-      savePlaces(places);
-
-      openPlaceDetail(currentDetailId, false);
-      renderPlaces();
-      showToast(`تم تسجيل تقييمك (${stars} نجوم) بنجاح!`);
-    }
-
-    function openAddModal() {
-      document.getElementById("addPlaceForm").reset();
-      document.getElementById("placeLat").value = "31.3543";
-      document.getElementById("placeLng").value = "27.2373";
-      updateFeePreview();
-      document.getElementById("addModal").classList.add("open");
-    }
-
-    function closeAddModal() {
-      document.getElementById("addModal").classList.remove("open");
-    }
-
-    function detectLocation() {
-      if (!navigator.geolocation) {
-        showToast("المتصفح لا يدعم تحديد الموقع التلقائي.");
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          document.getElementById("placeLat").value = pos.coords.latitude.toFixed(6);
-          document.getElementById("placeLng").value = pos.coords.longitude.toFixed(6);
-          showToast("تم تحديد موقعك الحالي بنجاح.");
-        },
-        () => {
-          showToast("تعذر الوصول للموقع الحالي، يمكنك إدخال الإحداثيات يدوياً.");
-        }
-      );
-    }
-
-    function initPiSdk() {
-      if (window.Pi) {
-        try {
-          window.Pi.init({ version: "2.0", sandbox: false });
-        } catch (e) {
-          console.warn(e);
-        }
-      }
-    }
-
-    async function loginWithPi() {
-      if (!window.Pi) {
-        showToast("افتح التطبيق داخل Pi Browser لتسجيل الدخول بحساب Pi.");
-        return;
-      }
-      try {
-        const auth = await window.Pi.authenticate(["username", "payments"], () => {});
-        piUser = auth.user;
-        document.getElementById("piStatus").textContent = `متصل بحساب Pi: @${piUser.username}`;
-        showToast(`مرحباً @${piUser.username}`);
-      } catch (err) {
-        showToast("تم إلغاء تسجيل الدخول أو تعذر الاتصال بحساب Pi.");
-      }
-    }
-
-    function payWithPi(amount, memo, metadata) {
-      return new Promise((resolve, reject) => {
-        if (!window.Pi) {
-          reject(new Error("Pi SDK غير متاح خارج Pi Browser."));
-          return;
-        }
-        window.Pi.createPayment(
-          {
-            amount,
-            memo,
-            metadata
-          },
-          {
-            onReadyForServerApproval(paymentId) {
-              console.log("Ready for approval:", paymentId);
-            },
-            onReadyForServerCompletion(paymentId, txid) {
-              resolve({ paymentId, txid });
-            },
-            onCancel(paymentId) {
-              reject(new Error("تم إلغاء عملية الدفع."));
-            },
-            onError(error) {
-              reject(error || new Error("حدث خطأ أثناء الدفع."));
-            }
-          }
-        );
-      });
-    }
-
-    async function supportAppPayment() {
-      if (!window.Pi) {
-        showToast("افتح التطبيق داخل Pi Browser لإتمام الدفع (0.01 Pi).");
-        return;
-      }
-      try {
-        if (!piUser) {
-          await loginWithPi();
-        }
-        await payWithPi(0.01, "دعم دليل Pi Places الخدمي", { type: "community_support" });
-        showToast("شكراً لدعمك! تمت عملية الدفع (0.01 Pi) بنجاح.");
-      } catch (err) {
-        showToast(err && err.message ? err.message : "لم تكتمل عملية الدفع.");
-      }
-    }
-
-    async function submitNewPlace(event) {
-      event.preventDefault();
-
-      const name = document.getElementById("placeName").value.trim();
-      const city = document.getElementById("placeCity").value.trim();
-      const category = document.getElementById("placeCategory").value;
-      const desc = document.getElementById("placeDesc").value.trim();
-      const rawUrl = document.getElementById("placeAppUrl").value.trim();
-      const featured = document.getElementById("placeFeatured").checked;
-      const lat = parseFloat(document.getElementById("placeLat").value) || 31.3543;
-      const lng = parseFloat(document.getElementById("placeLng").value) || 27.2373;
-
-      if (rawUrl && !isValidUrl(rawUrl)) {
-        showToast("يرجى إدخال رابط صحيح يبدأ بـ https:// أو http:// أو تركه فارغاً.");
-        return;
-      }
-
-      const fee = featured ? 0.05 : 0;
-
-      try {
-        if (fee > 0) {
-          if (!window.Pi) {
-            showToast("لتفعيل الإبراز المميز برسوم 0.05 Pi افتح داخل Pi Browser، أو أضفه مجاناً.");
-            return;
-          }
-          if (!piUser) {
-            await loginWithPi();
-          }
-          await payWithPi(fee, `إبراز مميز في Pi Places: ${name}`, {
-            type: "featured_listing",
-            name,
-            city,
-            category
-          });
-        }
-
-        const newPlace = {
-          id: "place-" + Date.now(),
-          name,
-          city,
-          category,
-          desc,
-          appUrl: rawUrl,
-          featured,
-          inPiBrowser: true,
-          views: 1,
-          rating: 5.0,
-          ratingsCount: 1,
-          lat,
-          lng
-        };
-
-        const places = loadPlaces();
-        places.unshift(newPlace);
-        savePlaces(places);
-
-        closeAddModal();
-        renderPlaces();
-        showToast(
-          featured
-            ? `تم تفعيل التمييز ونشر "${name}" بنجاح!`
-            : `تم نشر "${name}" في الدليل بنجاح!`
-        );
-      } catch (err) {
-        showToast(err && err.message ? err.message : "لم تكتمل العملية.");
-      }
-    }
-
-    function openPlaceDetail(id, countView = true) {
-      const places = loadPlaces();
-      const idx = places.findIndex((p) => p.id === id);
-      if (idx === -1) return;
-
-      if (countView) {
-        places[idx].views = Number(places[idx].views || 0) + 1;
-        savePlaces(places);
-        renderPlaces();
-      }
-
-      const place = places[idx];
-      currentDetailId = id;
-
-      document.getElementById("detailTitle").textContent = place.name;
-      document.getElementById("detailMeta").textContent = `${place.city} • ${CATEGORY_LABELS[place.category] || place.category} • يقبل Pi`;
-      document.getElementById("detailStats").innerHTML = `
-        <span class="star-text">★ ${Number(place.rating || 4.5).toFixed(1)} (${Number(place.ratingsCount || 1)} تقييم)</span>
-        <span>👁 ${Number(place.views || 0)} زيارة</span>
-        <span>${place.featured ? "★ تطبيق/مكان مميز" : "إدراج قياسي"}</span>
-      `;
-      document.getElementById("detailDesc").textContent = place.desc || "";
-
-      const linkSection = document.getElementById("detailLinkSection");
-      if (isValidUrl(place.appUrl)) {
-        linkSection.innerHTML = `
-          <div class="detail-link-box">
-            <div class="detail-link-url">هذه الخاصية غير شغالة دلوقتي نظراً لإغلاق الشبكة الرئيسية.</div>
-            <button type="button" class="btn btn-green" style="width:100%" onclick="triggerMainnetClosedNotice('${escapeHtml(place.id)}', '${escapeHtml(place.name)}')">
-              فتح الصفحة / التطبيق
-            </button>
-          </div>
-        `;
-      } else {
-        linkSection.innerHTML = `
-          <div class="no-link-note">
-            هذا المكان مسجل في الدليل بموقعه على الخريطة ويقبل الدفع بعملة Pi.
-          </div>
-        `;
-      }
-
-      document.getElementById("detailModal").classList.add("open");
-
-      setTimeout(() => {
-        if (detailMapInstance) {
-          detailMapInstance.remove();
-          detailMapInstance = null;
-        }
-        const lat = Number(place.lat) || 31.3543;
-        const lng = Number(place.lng) || 27.2373;
-        detailMapInstance = L.map("detailMap").setView([lat, lng], 13);
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: "&copy; OpenStreetMap"
-        }).addTo(detailMapInstance);
-        L.marker([lat, lng]).addTo(detailMapInstance).bindPopup(escapeHtml(place.name)).openPopup();
-      }, 80);
-    }
-
-    function closeDetailModal() {
-      currentDetailId = null;
-      document.getElementById("detailModal").classList.remove("open");
-    }
-
-    initPiSdk();
-    renderPlaces();
-  </script>
-</body>
-</html>
+        container.innerHTML = `<div class="place-card"><p class="place-
